@@ -25,7 +25,7 @@ Import alias `@/` → `src/`.
 - `src/components/home/` — sections below the hero. `src/components/shop/` — ProductCard, ProductGrid, Price, Rating, QuantityStepper, OrderSummary, `useProductActions`.
 - `src/components/layout/` — AnnouncementBar, Navbar (hides on scroll down, returns on scroll up), Footer (dark, silver wordmark), PublicLayout, PageIntro (breadcrumb + title), ScrollToTop.
 - `src/components/ui/` — primitives (Button, Input, Dropdown, Tabs, Toast, Avatar, EmptyState, Spinner, SectionHeading, Cursor).
-  `Cursor` is the circle pointer (mounted once in `App`; styles under `.site-cursor` in `index.css`); it goes purple over
+  `Cursor` is the solid circle pointer (mounted once in `App`; styles under `.site-cursor` in `index.css`); it goes purple over
   anything matching its `CLICKABLE` selector, so new clickable non-button elements need `role="button"`.
 - `src/pages/` — one file per screen (Home, Shop, Product, Cart, Checkout, Wishlist, PcBuilder, Login, NotFound).
 - `public/images/hero` (ring-card photos, named by category slug) and `public/images/products` — Unsplash photos.

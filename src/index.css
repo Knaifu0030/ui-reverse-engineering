@@ -119,29 +119,21 @@
 }
 
 /*
- * Circle cursor (see components/ui/Cursor.tsx). White + difference blending keeps it visible on both the
- * dark hero and the white pages; over clickable things it switches to solid purple.
+ * Circle cursor (see components/ui/Cursor.tsx): a solid dot, black on white pages, white on dark areas,
+ * purple over anything clickable.
  */
 html.custom-cursor, html.custom-cursor * { cursor: none !important; }
 .site-cursor {
-  position: fixed; inset: 0; z-index: 100; pointer-events: none;
-  opacity: 0; transition: opacity .2s;
-  mix-blend-mode: difference;
+  position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none;
+  opacity: 0; transition: opacity .2s; will-change: transform;
 }
 .site-cursor[data-visible='true'] { opacity: 1; }
-.site-cursor[data-hover='true'] { mix-blend-mode: normal; }
-.site-cursor__slot { position: absolute; top: 0; left: 0; will-change: transform; }
-.site-cursor__ring, .site-cursor__dot {
-  position: absolute; border-radius: 9999px; translate: -50% -50%;
-  transition: scale .25s cubic-bezier(.2, .8, .2, 1), background-color .2s, border-color .2s;
+.site-cursor__dot {
+  position: absolute; width: 1rem; height: 1rem; border-radius: 9999px; translate: -50% -50%;
+  background: #131315;
+  transition: scale .2s cubic-bezier(.2, .8, .2, 1), background-color .15s;
 }
-.site-cursor__ring { width: 2.25rem; height: 2.25rem; border: 1.5px solid #fff; }
-.site-cursor__dot { width: .4rem; height: .4rem; background: #fff; }
-.site-cursor[data-hover='true'] .site-cursor__ring {
-  scale: 1.45;
-  border-color: var(--color-secondary);
-  background: color-mix(in srgb, var(--color-secondary) 28%, transparent);
-}
-.site-cursor[data-hover='true'] .site-cursor__dot { background: var(--color-secondary); }
-.site-cursor[data-down='true'] .site-cursor__ring { scale: .8; }
+.site-cursor[data-dark='true'] .site-cursor__dot { background: #fff; }
+.site-cursor[data-hover='true'] .site-cursor__dot { background: var(--color-secondary); scale: 1.5; }
+.site-cursor[data-down='true'] .site-cursor__dot { scale: .8; }
 @media print { .site-cursor { display: none; } }

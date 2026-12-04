@@ -54,8 +54,8 @@
 - Below 1024 px the links and search move into a toggle menu.
 - The navbar slides away while you scroll down and returns on the first scroll up.
 - Dark footer with shop, explore and account links, closing on a large brushed-silver "nexora" wordmark.
-- **Circle cursor** — a dot with a trailing ring replaces the pointer on mouse devices and turns purple over
-  anything clickable; touch devices are left alone.
+- **Circle cursor** — a solid dot replaces the pointer on mouse devices (black on white pages, white on the dark
+  hero and footer) and turns purple over anything clickable; touch devices are left alone.
 - **Two themes from one token set** — the hero is dark, the rest of the store is white. The strip and navbar are
   dark while they sit over the hero and turn white once you scroll past it or open any other page.
 - **Purple hover** — solid buttons turn purple with a soft glow; outlined buttons, nav links and icon buttons pick
