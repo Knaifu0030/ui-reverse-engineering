@@ -10,6 +10,17 @@ import Login from '@/pages/Login'
 import NotFound from '@/pages/NotFound'
 import Placeholder from '@/pages/Placeholder'
 
+/** Storefront screens that are linked from the navbar/hero but not recreated yet. */
+const storePlaceholders = [
+  { path: 'shop', title: 'Shop' },
+  { path: 'shop/:category', title: 'Shop' },
+  { path: 'new-in', title: 'New in' },
+  { path: 'pc-builder', title: 'PC Builder' },
+  { path: 'offers', title: 'Offers' },
+  { path: 'wishlist', title: 'Wishlist' },
+  { path: 'cart', title: 'Bag' },
+]
+
 /**
  * Route map. Mirror the reference site's URLs here.
  * Also keep scripts/screenshot.mjs ROUTES in sync so submission screenshots cover every screen.
@@ -22,6 +33,9 @@ export default function App() {
           <Routes>
             <Route element={<PublicLayout />}>
               <Route index element={<Home />} />
+              {storePlaceholders.map(({ path, title }) => (
+                <Route key={path} path={path} element={<div className="container-page py-12"><Placeholder title={title} /></div>} />
+              ))}
             </Route>
             <Route path="/login" element={<Login />} />
             <Route element={<ProtectedRoute />}>

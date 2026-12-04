@@ -1,0 +1,120 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { ChevronDown, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react'
+import { Dropdown } from '@/components/ui'
+import { categories } from '@/data/categories'
+import { publicNav, siteName } from '@/data/nav'
+import { cn } from '@/lib/cn'
+
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  cn('text-base font-bold transition-colors hover:text-white', isActive ? 'text-white' : 'text-white/85')
+
+const iconButton =
+  'flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 cursor-pointer'
+
+function SearchField({ className }: { className?: string }) {
+  const navigate = useNavigate()
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const q = new FormData(e.currentTarget).get('q')?.toString().trim()
+    navigate(q ? `/shop?q=${encodeURIComponent(q)}` : '/shop')
+  }
+  return (
+    <form role="search" onSubmit={onSubmit} className={cn('relative', className)}>
+      <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-white" />
+      <input
+        name="q"
+        type="search"
+        placeholder="Search devices, brands…"
+        aria-label="Search devices, brands"
+        className="h-10 w-full rounded-full bg-white/15 pr-4 pl-10.5 text-sm text-white outline-none transition-colors placeholder:text-white/70 focus:bg-white/20 focus:ring-2 focus:ring-white/30"
+      />
+    </form>
+  )
+}
+
+/** Store navbar: logo, Shop dropdown + links, search, wishlist, bag, sign in. Collapses to a menu below lg. */
+export function Navbar() {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => setOpen(false), [pathname])
+
+  return (
+    <header className="sticky top-0 z-30 bg-bg/85 backdrop-blur-md">
+      <div className="container-page flex h-topbar items-center gap-4 xl:gap-8">
+        <Link to="/" className="flex shrink-0 items-center gap-3" aria-label={`${siteName} home`}>
+          <span className="flex size-10 items-center justify-center rounded-xl bg-white text-xl font-extrabold text-bg">N</span>
+          <span className="text-2xl font-extrabold tracking-tight">{siteName}</span>
+        </Link>
+
+        <nav className="hidden items-center gap-7 lg:flex xl:ml-2 xl:gap-9" aria-label="Main">
+          <Dropdown
+            align="left"
+            trigger={
+              <button className="flex items-center gap-1 text-base font-bold text-white/85 transition-colors hover:text-white cursor-pointer">
+                Shop <ChevronDown className="size-4" strokeWidth={2.5} />
+              </button>
+            }
+            items={categories.map((c) => ({
+              label: c.name,
+              icon: <span className="size-2 rounded-full" style={{ background: c.accent }} />,
+              onClick: () => navigate(`/shop/${c.slug}`),
+            }))}
+          />
+          {publicNav.map((n) => (
+            <NavLink key={n.to} to={n.to} className={linkClass}>
+              {n.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <SearchField className="mr-1 hidden w-56 lg:block xl:w-72" />
+          <Link to="/wishlist" aria-label="Wishlist" className={iconButton}>
+            <Heart className="size-5.5" />
+          </Link>
+          <Link to="/cart" aria-label="Bag" className={iconButton}>
+            <ShoppingBag className="size-5.5" />
+          </Link>
+          <Link
+            to="/login"
+            className="ml-1 hidden h-10 items-center rounded-full bg-white px-5 text-sm font-bold text-neutral-900 transition-colors hover:bg-primary-hover sm:flex"
+          >
+            Sign in
+          </Link>
+          <button className={cn(iconButton, 'lg:hidden')} aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+            {open ? <X className="size-6" /> : <Menu className="size-6" />}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <nav className="animate-fade-in border-t border-white/10 bg-bg lg:hidden" aria-label="Mobile">
+          <div className="container-page flex flex-col gap-1 py-4">
+            <SearchField className="mb-3" />
+            <p className="px-3 pt-1 pb-1 text-xs font-semibold tracking-widest text-muted uppercase">Shop</p>
+            <div className="grid grid-cols-2 gap-1">
+              {categories.map((c) => (
+                <Link key={c.slug} to={`/shop/${c.slug}`} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-white/10">
+                  <span className="size-2 rounded-full" style={{ background: c.accent }} />
+                  {c.name}
+                </Link>
+              ))}
+            </div>
+            <div className="my-2 h-px bg-white/10" />
+            {publicNav.map((n) => (
+              <Link key={n.to} to={n.to} className="rounded-xl px-3 py-2.5 text-base font-bold hover:bg-white/10">
+                {n.label}
+              </Link>
+            ))}
+            <Link to="/login" className="mt-3 flex h-11 items-center justify-center rounded-full bg-white text-sm font-bold text-neutral-900 sm:hidden">
+              Sign in
+            </Link>
+          </div>
+        </nav>
+      )}
+    </header>
+  )
+}

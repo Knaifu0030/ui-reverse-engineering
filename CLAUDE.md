@@ -1,6 +1,6 @@
 # UI Reverse Engineering Challenge — working notes for Claude
 
-Context: competition to recreate a reference website. The team sees the site on a
+Context: competition to recreate a reference website (NEXORA, a dark-themed electronics store). The team sees the site on a
 separate laptop and can only give **text descriptions** (no URL, no screenshots).
 Judging: visual similarity + functionality 40%, layout/components 20%, functional
 accuracy 15%, responsiveness 10%, typography/colour/spacing 10%, code quality 5%.
@@ -16,6 +16,9 @@ Import alias `@/` → `src/`.
 - `src/data/nav.ts` — site name, public nav, sidebar nav. `src/data/mock.ts` — mock content.
 - `src/components/ui/` — primitives (Button, Input, Card, Badge, Modal, Dropdown, Tabs, Table, Toggle, Toast, Avatar, EmptyState, Spinner). Reuse/restyle before creating new ones.
 - `src/components/layout/` — PublicLayout (navbar+footer), AppLayout (sidebar+topbar+mobile drawer), ProtectedRoute, PageHeader.
+- `src/data/categories.ts` — the six Nexora categories (name, icon/image, accent colours, hero copy).
+- `src/components/hero/` — home hero: `Hero` (state: step/cycle/paused), `RingCarousel` (3D draggable card ring, rAF-driven), `CategoryRail` (numbered list, 6s CSS progress line drives autoplay via `animationend`), `hero.css`. Don't name a class `ring` — it collides with Tailwind's `ring` utility (use `orbit-*`).
+- `src/components/layout/Navbar.tsx`, `AnnouncementBar.tsx` — storefront header.
 - `src/pages/` — one file per screen. `Placeholder` keeps unbuilt nav links working.
 - `src/lib/auth.tsx` — mock auth (localStorage). `useLocalState` — persisted state for mock CRUD.
 - `scripts/screenshot.mjs` — screenshots every route at 1440/768/390. Keep its ROUTES in sync with `App.tsx`.
