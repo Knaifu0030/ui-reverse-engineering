@@ -104,7 +104,7 @@ export default function Shop({ preset = 'all' }: { preset?: Preset }) {
                 to={{ pathname: c.slug ? `/shop/${c.slug}` : '/shop', search: params.toString() }}
                 className={cn(
                   'h-10 shrink-0 rounded-full border px-4 text-sm leading-10 font-semibold transition-colors',
-                  active ? 'border-white bg-white text-neutral-900' : 'border-white/15 text-white/80 hover:border-white/50 hover:text-white',
+                  active ? 'border-text btn-primary' : 'border-text/15 text-text/80 btn-quiet',
                 )}
               >
                 {c.name}
@@ -123,7 +123,7 @@ export default function Shop({ preset = 'all' }: { preset?: Preset }) {
             type="button"
             onClick={() => setFiltersOpen((o) => !o)}
             aria-expanded={filtersOpen}
-            className="flex h-10 items-center gap-2 rounded-full border border-white/15 px-4 text-sm font-semibold hover:border-white/50 lg:hidden cursor-pointer"
+            className="flex h-10 items-center gap-2 rounded-full border border-text/15 px-4 text-sm font-semibold btn-quiet lg:hidden cursor-pointer"
           >
             <SlidersHorizontal className="size-4" /> Filters{filterCount > 0 && ` (${filterCount})`}
           </button>
@@ -132,7 +132,7 @@ export default function Shop({ preset = 'all' }: { preset?: Preset }) {
             <select
               value={sort}
               onChange={(e) => setParam('sort', e.target.value === 'featured' ? null : e.target.value)}
-              className="h-10 rounded-full border border-white/15 bg-bg px-4 text-sm font-semibold text-text outline-none hover:border-white/50 cursor-pointer"
+              className="h-10 rounded-full border border-text/15 bg-bg px-4 text-sm font-semibold text-text outline-none btn-quiet cursor-pointer"
             >
               {Object.entries(sorts).map(([key, s]) => (
                 <option key={key} value={key}>{s.label}</option>
@@ -143,7 +143,7 @@ export default function Shop({ preset = 'all' }: { preset?: Preset }) {
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
-        <aside className={cn('h-fit rounded-card border border-white/10 bg-surface p-5 lg:sticky lg:top-24 lg:block', !filtersOpen && 'hidden')} aria-label="Filters">
+        <aside className={cn('h-fit rounded-card border border-text/10 bg-surface p-5 lg:sticky lg:top-24 lg:block', !filtersOpen && 'hidden')} aria-label="Filters">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold">Filters</h2>
             {filterCount > 0 && (
@@ -158,7 +158,7 @@ export default function Shop({ preset = 'all' }: { preset?: Preset }) {
             <div className="mt-3 space-y-2.5">
               {brands.map((brand) => (
                 <label key={brand} className="flex cursor-pointer items-center gap-2.5 text-sm">
-                  <input type="checkbox" checked={activeBrands.includes(brand)} onChange={() => toggleBrand(brand)} className="size-4 accent-white" />
+                  <input type="checkbox" checked={activeBrands.includes(brand)} onChange={() => toggleBrand(brand)} className="size-4 accent-secondary" />
                   {brand}
                 </label>
               ))}
@@ -177,7 +177,7 @@ export default function Shop({ preset = 'all' }: { preset?: Preset }) {
               step={PRICE_STEP}
               value={max}
               onChange={(e) => setParam('max', Number(e.target.value) >= priceCeiling ? null : e.target.value)}
-              className="mt-3 w-full accent-white"
+              className="mt-3 w-full accent-secondary"
             />
           </div>
         </aside>
@@ -185,7 +185,7 @@ export default function Shop({ preset = 'all' }: { preset?: Preset }) {
         {results.length > 0 ? (
           <ProductGrid products={results} />
         ) : (
-          <div className="rounded-card border border-white/10 bg-surface">
+          <div className="rounded-card border border-text/10 bg-surface">
             <EmptyState
               icon={<SearchX />}
               title="No products match"

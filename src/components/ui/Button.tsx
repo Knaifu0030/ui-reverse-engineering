@@ -6,12 +6,12 @@ type Variant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'link'
 type Size = 'sm' | 'md' | 'lg' | 'icon'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-primary text-primary-fg hover:bg-primary-hover',
-  secondary: 'bg-surface-2 text-text hover:bg-border',
-  outline: 'border border-border bg-surface text-text hover:bg-surface-2',
-  ghost: 'text-text hover:bg-surface-2',
+  primary: 'btn-primary',
+  secondary: 'bg-surface-2 text-text hover:bg-secondary/15 hover:text-primary-hover',
+  outline: 'border border-border bg-bg text-text btn-quiet',
+  ghost: 'text-text hover:bg-secondary/12 hover:text-primary-hover',
   danger: 'bg-danger text-white hover:opacity-90',
-  link: 'text-primary underline-offset-4 hover:underline px-0',
+  link: 'text-primary underline-offset-4 hover:text-primary-hover hover:underline px-0',
 }
 
 const sizes: Record<Size, string> = {
@@ -39,7 +39,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       disabled={disabled || loading}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-btn font-medium whitespace-nowrap transition-colors',
+        'inline-flex shrink-0 items-center justify-center rounded-btn font-medium whitespace-nowrap',
         'disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
         variants[variant],
         sizes[size],

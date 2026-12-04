@@ -9,8 +9,8 @@ import { Rating } from './Rating'
 import { useProductActions } from './useProductActions'
 
 const badgeTone = {
-  New: 'bg-white text-neutral-900',
-  Sale: 'bg-danger text-neutral-950',
+  New: 'bg-primary text-primary-fg',
+  Sale: 'bg-danger text-white',
   Bestseller: 'bg-accent text-neutral-950',
 } as const
 
@@ -22,7 +22,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article
-      className="group relative flex flex-col rounded-card border border-white/8 bg-surface p-3 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-(--tint)"
+      className="group relative flex flex-col rounded-card border border-text/10 bg-bg p-3 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-(--tint) hover:shadow-[0_18px_40px_-22px_var(--tint)]"
       style={{ '--tint': accent } as CSSProperties}
     >
       <Link to={`/product/${product.id}`} className="relative block aspect-square overflow-hidden rounded-[0.9rem] bg-surface-2">
@@ -65,7 +65,7 @@ export function ProductCard({ product }: { product: Product }) {
             type="button"
             onClick={() => add(product)}
             aria-label={`Add ${product.name} to bag`}
-            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-neutral-900 transition-transform hover:scale-110 cursor-pointer"
+            className="flex size-10 shrink-0 items-center justify-center rounded-full btn-primary hover:scale-110 cursor-pointer"
           >
             <ShoppingBag className="size-4.5" />
           </button>

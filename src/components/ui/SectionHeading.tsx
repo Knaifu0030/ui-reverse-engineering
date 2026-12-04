@@ -23,7 +23,7 @@ export function SectionHeading({
       <div>
         <p className="flex items-center gap-3 text-[13px]">
           {index && <span className="font-serif text-base">{index}</span>}
-          <span className="h-px w-10 bg-white/40" />
+          <span className="h-px w-10 bg-text/40" />
           <span className="font-semibold tracking-[0.16em] text-muted uppercase">{eyebrow}</span>
         </p>
         <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-none font-semibold tracking-[-0.035em]">

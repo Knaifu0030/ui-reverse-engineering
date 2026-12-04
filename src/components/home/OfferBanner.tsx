@@ -13,7 +13,7 @@ export function OfferBanner() {
 
   return (
     <section className="container-page py-8">
-      <div className="relative grid overflow-hidden rounded-[1.75rem] border border-white/10 bg-surface lg:grid-cols-2">
+      <div className="relative grid overflow-hidden rounded-[1.75rem] border border-text/10 bg-surface lg:grid-cols-2">
         <div className="relative z-10 p-7 sm:p-12">
           <p className="text-[13px] font-semibold tracking-[0.16em] text-accent uppercase">Today only</p>
           <h2 className="mt-3 font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[0.95] font-semibold tracking-[-0.035em]">
@@ -24,7 +24,7 @@ export function OfferBanner() {
           </p>
           <div className="mt-7 flex gap-3" role="timer" aria-label="Offer ends in">
             {units.map(([value, label]) => (
-              <div key={label} className="w-20 rounded-2xl border border-white/10 bg-black/30 py-3 text-center">
+              <div key={label} className="w-20 rounded-2xl border border-text/10 bg-bg py-3 text-center">
                 <span className="block font-display text-3xl font-semibold tabular-nums">{value}</span>
                 <span className="block text-[11px] tracking-widest text-muted uppercase">{label}</span>
               </div>
@@ -32,7 +32,7 @@ export function OfferBanner() {
           </div>
           <Link
             to="/offers"
-            className="group mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-white py-1.5 pr-1.5 pl-5 text-sm font-semibold text-neutral-900 transition-transform hover:-translate-y-0.5"
+            className="group mt-8 inline-flex h-12 items-center gap-3 rounded-full btn-primary py-1.5 pr-1.5 pl-5 text-sm font-semibold hover:-translate-y-0.5"
           >
             Shop the offers
             <span className="flex size-9 items-center justify-center rounded-full bg-accent text-white transition-transform group-hover:translate-x-0.5">

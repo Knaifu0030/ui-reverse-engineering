@@ -49,7 +49,7 @@ export default function Login() {
     <div className="grid min-h-dvh lg:grid-cols-2">
       <div className="flex flex-col px-5 py-8 sm:px-10">
         <Link to="/" className="flex items-center gap-2.5" aria-label={`${siteName} home`}>
-          <span className="flex size-9 items-center justify-center rounded-[0.65rem] bg-white text-lg font-extrabold text-bg">N</span>
+          <span className="flex size-9 items-center justify-center rounded-[0.65rem] bg-text text-lg font-extrabold text-bg">N</span>
           <span className="text-lg font-semibold tracking-tight lowercase">{siteName}</span>
         </Link>
 
@@ -70,7 +70,7 @@ export default function Login() {
             {!signup && (
               <div className="flex items-center justify-between text-sm">
                 <label className="flex cursor-pointer items-center gap-2 text-muted">
-                  <input type="checkbox" className="size-4 accent-white" /> Remember me
+                  <input type="checkbox" className="size-4 accent-secondary" /> Remember me
                 </label>
                 <button type="button" onClick={() => toast('Password reset link sent (demo)', 'info')} className="font-semibold hover:underline hover:underline-offset-4 cursor-pointer">
                   Forgot password?
@@ -99,7 +99,7 @@ export default function Login() {
       <div className="relative hidden lg:block">
         <img src="/images/products/pc8.jpg" alt="" className="absolute inset-0 size-full object-cover" />
         <span className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-black/30" />
-        <p className="absolute right-10 bottom-10 left-10 font-display text-3xl leading-tight font-semibold tracking-[-0.03em]">
+        <p className="absolute right-10 bottom-10 left-10 font-display text-white text-3xl leading-tight font-semibold tracking-[-0.03em]">
           Devices, <span className="font-serif text-[1.06em] font-normal italic">engineered</span> for the way you work and play.
         </p>
       </div>

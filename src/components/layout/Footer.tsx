@@ -25,11 +25,11 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-black/25">
+    <footer className="border-t border-text/10 bg-surface">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link to="/" className="flex items-center gap-2.5" aria-label={`${siteName} home`}>
-            <span className="flex size-9 items-center justify-center rounded-[0.65rem] bg-white text-lg font-extrabold text-bg">N</span>
+            <span className="flex size-9 items-center justify-center rounded-[0.65rem] bg-text text-lg font-extrabold text-bg">N</span>
             <span className="text-lg font-semibold tracking-tight lowercase">{siteName}</span>
           </Link>
           <p className="mt-4 max-w-xs text-sm text-muted">Phones, laptops, audio and everything that plugs into them. Engineered picks, honest prices.</p>
@@ -40,7 +40,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {col.links.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-sm text-white/85 transition-colors hover:text-white hover:underline hover:underline-offset-4">
+                  <Link to={l.to} className="text-sm text-text/85 transition-colors hover:text-primary-hover hover:underline hover:underline-offset-4">
                     {l.label}
                   </Link>
                 </li>
@@ -49,7 +49,7 @@ export function Footer() {
           </nav>
         ))}
       </div>
-      <div className="border-t border-white/10">
+      <div className="border-t border-text/10">
         <p className="container-page flex flex-col justify-between gap-2 py-5 text-[13px] text-muted sm:flex-row">
           <span>© {new Date().getFullYear()} {siteName}. Demo store built for the UI Reverse Engineering Challenge.</span>
           <span>Product photos: Unsplash</span>

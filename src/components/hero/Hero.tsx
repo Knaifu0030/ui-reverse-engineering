@@ -42,7 +42,7 @@ export function Hero() {
 
   return (
     <section
-      className="hero"
+      className="hero theme-dark bg-bg"
       style={{ '--accent': current.accent, '--accent-2': current.accent2, '--rail-duration': `${SLIDE_SECONDS}s` } as CSSProperties}
     >
       <span className="hero-watermark" aria-hidden>

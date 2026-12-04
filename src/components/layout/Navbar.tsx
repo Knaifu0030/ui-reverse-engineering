@@ -9,10 +9,10 @@ import { useStore } from '@/lib/store'
 import { cn } from '@/lib/cn'
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
-  cn('text-base font-bold transition-colors hover:text-white', isActive ? 'text-white' : 'text-white/85')
+  cn('text-base font-bold transition-colors hover:text-primary-hover dark:hover:text-text', isActive ? 'text-text' : 'text-text/80')
 
 const iconButton =
-  'relative flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 cursor-pointer'
+  'relative flex size-10 shrink-0 items-center justify-center rounded-full text-text transition-colors hover:bg-secondary/15 hover:text-primary-hover dark:hover:text-text cursor-pointer'
 
 function CountBadge({ count }: { count: number }) {
   if (count === 0) return null
@@ -33,21 +33,21 @@ function SearchField({ className }: { className?: string }) {
   }
   return (
     <form role="search" onSubmit={onSubmit} key={search} className={cn('relative', className)}>
-      <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-white" />
+      <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-text/70" />
       <input
         name="q"
         type="search"
         defaultValue={new URLSearchParams(search).get('q') ?? ''}
         placeholder="Search devices, brands…"
         aria-label="Search devices, brands"
-        className="h-10 w-full rounded-full bg-white/15 pr-4 pl-10.5 text-sm text-white outline-none transition-colors placeholder:text-white/70 focus:bg-white/20 focus:ring-2 focus:ring-white/30"
+        className="h-10 w-full rounded-full bg-text/7 pr-4 pl-10.5 text-sm text-text outline-none transition-colors placeholder:text-text/60 focus:bg-text/10 focus:ring-2 focus:ring-secondary/50 dark:bg-white/15 dark:focus:bg-white/20"
       />
     </form>
   )
 }
 
 /** Store navbar: logo, Shop dropdown + links, search, wishlist, bag, sign in / account. Collapses to a menu below lg. */
-export function Navbar() {
+export function Navbar({ dark = false }: { dark?: boolean }) {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
@@ -60,10 +60,10 @@ export function Navbar() {
   }, [pathname])
 
   return (
-    <header className="sticky top-0 z-30 bg-bg/85 backdrop-blur-md">
+    <header className={cn('sticky top-0 z-30 border-b bg-bg/85 backdrop-blur-md transition-colors duration-300', dark ? 'theme-dark border-transparent' : 'border-text/10')}>
       <div className="container-page flex h-topbar items-center gap-4 xl:gap-8">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${siteName} home`}>
-          <span className="flex size-9 items-center justify-center rounded-[0.65rem] bg-white text-lg font-extrabold text-bg">N</span>
+          <span className="flex size-9 items-center justify-center rounded-[0.65rem] bg-text text-lg font-extrabold text-bg">N</span>
           <span className="text-lg font-semibold tracking-tight lowercase">{siteName}</span>
         </Link>
 
@@ -71,7 +71,7 @@ export function Navbar() {
           <Dropdown
             align="left"
             trigger={
-              <button className="flex items-center gap-1 text-base font-bold text-white/85 transition-colors hover:text-white cursor-pointer">
+              <button className="flex items-center gap-1 text-base font-bold text-text/80 transition-colors hover:text-primary-hover dark:hover:text-text cursor-pointer">
                 Shop <ChevronDown className="size-4" strokeWidth={2.5} />
               </button>
             }
@@ -103,7 +103,7 @@ export function Navbar() {
               className="ml-1"
               trigger={
                 <button className="flex rounded-full cursor-pointer" aria-label="Account menu">
-                  <Avatar name={user.name} className="size-10 bg-white text-neutral-900" />
+                  <Avatar name={user.name} className="size-10 bg-primary text-primary-fg" />
                 </button>
               }
               items={[
@@ -119,7 +119,7 @@ export function Navbar() {
             <Link
               to="/login"
               state={{ from: pathname }}
-              className="ml-1 hidden h-10 items-center rounded-full bg-white px-5 text-sm font-bold text-neutral-900 transition-colors hover:bg-primary-hover sm:flex"
+              className="ml-1 hidden h-10 items-center rounded-full btn-primary px-5 text-sm font-bold sm:flex"
             >
               Sign in
             </Link>
@@ -131,26 +131,26 @@ export function Navbar() {
       </div>
 
       {open && (
-        <nav className="animate-fade-in border-t border-white/10 bg-bg lg:hidden" aria-label="Mobile">
+        <nav className="animate-fade-in border-t border-text/10 bg-bg lg:hidden" aria-label="Mobile">
           <div className="container-page flex flex-col gap-1 py-4">
             <SearchField className="mb-3" />
             <p className="px-3 pt-1 pb-1 text-xs font-semibold tracking-widest text-muted uppercase">Shop</p>
             <div className="grid grid-cols-2 gap-1">
               {categories.map((c) => (
-                <Link key={c.slug} to={`/shop/${c.slug}`} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-white/10">
+                <Link key={c.slug} to={`/shop/${c.slug}`} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-secondary/12">
                   <span className="size-2 rounded-full" style={{ background: c.accent }} />
                   {c.name}
                 </Link>
               ))}
             </div>
-            <div className="my-2 h-px bg-white/10" />
+            <div className="my-2 h-px bg-text/10" />
             {publicNav.map((n) => (
-              <Link key={n.to} to={n.to} className="rounded-xl px-3 py-2.5 text-base font-bold hover:bg-white/10">
+              <Link key={n.to} to={n.to} className="rounded-xl px-3 py-2.5 text-base font-bold hover:bg-secondary/15 hover:text-primary-hover">
                 {n.label}
               </Link>
             ))}
             {!user && (
-              <Link to="/login" className="mt-3 flex h-11 items-center justify-center rounded-full bg-white text-sm font-bold text-neutral-900 sm:hidden">
+              <Link to="/login" className="mt-3 flex h-11 items-center justify-center rounded-full btn-primary text-sm font-bold sm:hidden">
                 Sign in
               </Link>
             )}

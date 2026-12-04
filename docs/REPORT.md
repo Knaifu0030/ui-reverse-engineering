@@ -31,8 +31,9 @@
    routing and a screenshot script.
 2. **Observation protocol** — the reference site is only visible on a separate laptop, so each screen was
    described in writing and with hand sketches (see [DESCRIBE.md](DESCRIBE.md)), then built from that description.
-3. **Design system** — dark theme tokens (background, surfaces, text, radii, pill buttons) and the six
-   category colour pairs (`src/data/categories.ts`).
+3. **Design system** — theme tokens (background, surfaces, text, radii, pill buttons) and the six
+   category colour pairs (`src/data/categories.ts`). The store is light (white background, near-black text);
+   a `theme-dark` scope flips the same tokens for the hero, so one set of components serves both.
 4. **Header** — announcement strip and navbar (logo, Shop dropdown, links, search, wishlist, bag, sign in).
 5. **Home hero** — category copy, 3D card ring with photos, floor plate and glow, numbered category rail with a
    timed progress line, drag hint and scroll cue; then two rounds of fixes from reference feedback.
@@ -52,6 +53,10 @@
   wishlist and bag icons with live count badges, and Sign in (or an account menu with Sign out when signed in).
 - Below 1024 px the links and search move into a toggle menu.
 - Footer with shop, explore and account links.
+- **Two themes from one token set** — the hero is dark, the rest of the store is white. The strip and navbar are
+  dark while they sit over the hero and turn white once you scroll past it or open any other page.
+- **Purple hover** — solid buttons turn purple with a soft glow; outlined buttons, nav links and icon buttons pick
+  up a purple edge or tint.
 
 ### Home
 - **Hero** — per-category counter, label, two-line headline (sans + italic serif), tagline and "Shop …" button.
@@ -115,6 +120,7 @@
 | A class named `ring` drew an unexpected white box | It collided with Tailwind's `ring` utility; renamed the component classes to `orbit-*` |
 | Keeping the 6-second timer, hover-hold and click behaviour in sync | Single source of truth: the CSS progress animation; React only stores step, restart key and paused flag |
 | Ring had to stay clear of the text and category list at every screen size | The ring measures its container (`ResizeObserver`) and scales to fit both width and height |
+| The hero is dark but every other section and page is white | Tokens default to light; a `theme-dark` class re-declares them for the hero. The announcement strip and navbar take that class only while the hero is under them, then turn white |
 | Client-side navigation crashed on one route | `window.scrollTo` returns a Promise in current Chrome; an effect was returning it. Found with a scripted flow test and fixed |
 | Verifying animation-heavy UI quickly | Scripted Playwright run that checks auto-advance timing, hover-hold, drag and click, plus per-state screenshots |
 

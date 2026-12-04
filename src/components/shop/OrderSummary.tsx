@@ -15,7 +15,7 @@ export function orderTotals(subtotal: number, promoApplied: boolean) {
 export function OrderSummary({ subtotal, promoApplied, children }: { subtotal: number; promoApplied: boolean; children?: ReactNode }) {
   const { discount, shipping, total } = orderTotals(subtotal, promoApplied)
   return (
-    <div className="rounded-card border border-white/10 bg-surface p-6">
+    <div className="rounded-card border border-text/10 bg-surface p-6">
       <h2 className="font-display text-xl font-semibold tracking-tight">Order summary</h2>
       <dl className="mt-5 space-y-3 text-sm">
         <div className="flex justify-between">
@@ -32,7 +32,7 @@ export function OrderSummary({ subtotal, promoApplied, children }: { subtotal: n
           <dt className="text-muted">Delivery</dt>
           <dd>{shipping === 0 ? 'Free' : formatPrice(shipping)}</dd>
         </div>
-        <div className="flex justify-between border-t border-white/10 pt-4 text-base font-semibold">
+        <div className="flex justify-between border-t border-text/10 pt-4 text-base font-semibold">
           <dt>Total</dt>
           <dd>{formatPrice(total)}</dd>
         </div>

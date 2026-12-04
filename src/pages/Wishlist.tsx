@@ -18,12 +18,12 @@ export default function Wishlist() {
       {saved.length > 0 ? (
         <ProductGrid products={saved} />
       ) : (
-        <div className="rounded-card border border-white/10 bg-surface">
+        <div className="rounded-card border border-text/10 bg-surface">
           <EmptyState
             icon={<Heart />}
             title="Nothing saved yet"
             description="Tap the heart on any product to keep it here for later."
-            action={<Link to="/shop" className="mt-2 flex h-11 items-center rounded-full bg-white px-6 text-sm font-semibold text-neutral-900 hover:bg-primary-hover">Browse products</Link>}
+            action={<Link to="/shop" className="mt-2 flex h-11 items-center rounded-full btn-primary px-6 text-sm font-semibold">Browse products</Link>}
           />
         </div>
       )}

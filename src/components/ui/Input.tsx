@@ -38,8 +38,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           type={isPassword && show ? 'text' : type}
           aria-invalid={!!error}
           className={cn(
-            'h-10 w-full rounded-input border border-border bg-surface px-3 text-sm text-text placeholder:text-muted',
-            'transition-colors outline-none focus:border-primary focus:ring-3 focus:ring-primary/15',
+            'h-10 w-full rounded-input border border-border bg-bg px-3 text-sm text-text placeholder:text-muted',
+            'transition-colors outline-none focus:border-secondary focus:ring-3 focus:ring-secondary/20',
             leftIcon && 'pl-9',
             (isPassword || rightSlot) && 'pr-10',
             error && 'border-danger focus:border-danger focus:ring-danger/15',

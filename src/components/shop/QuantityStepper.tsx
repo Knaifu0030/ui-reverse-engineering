@@ -12,7 +12,7 @@ export function QuantityStepper({
   size?: 'sm' | 'md'
 }) {
   const button = cn(
-    'flex items-center justify-center rounded-full text-text transition-colors hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer disabled:cursor-default',
+    'flex items-center justify-center rounded-full text-text transition-colors hover:bg-secondary/15 hover:text-primary-hover disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer disabled:cursor-default',
     size === 'sm' ? 'size-7' : 'size-9',
   )
   return (

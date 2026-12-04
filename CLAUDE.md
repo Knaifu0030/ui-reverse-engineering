@@ -1,6 +1,6 @@
 # UI Reverse Engineering Challenge — working notes for Claude
 
-Context: competition to recreate a reference website (NEXORA, a dark-themed electronics store). The team sees the site on a
+Context: competition to recreate a reference website (NEXORA, an electronics store: dark hero, white everywhere else). The team sees the site on a
 separate laptop and can only give **text descriptions** (no URL, no screenshots).
 Judging: visual similarity + functionality 40%, layout/components 20%, functional
 accuracy 15%, responsiveness 10%, typography/colour/spacing 10%, code quality 5%.
@@ -12,6 +12,10 @@ Import alias `@/` → `src/`.
 
 ## Where things live
 - `src/index.css` — **design tokens** (`@theme`). Change colours/fonts/radii/shadows here first.
+  Tokens default to the **light** theme; the class `theme-dark` flips them for a subtree (hero, and the
+  announcement bar + navbar while the hero is under them — `useOverHero` in `PublicLayout`). `dark:` targets that scope.
+  Don't hard-code `white`/`black` except on top of photos: use `text-text`, `border-text/10`, `bg-bg`, `bg-surface`.
+  Buttons: `btn-primary` (solid pill, purple + glow on hover) and `btn-quiet` (outline, purple edge/text on hover).
   Font `<link>` is in `index.html`.
 - `src/data/` — `categories.ts` (six categories: accent colours, hero copy, photo), `products.ts` (35 fictional
   products as compact rows), `pcParts.ts` (builder steps/presets), `nav.ts` (site name, announcement, links).

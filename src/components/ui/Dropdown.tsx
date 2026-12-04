@@ -43,7 +43,7 @@ export function Dropdown({
         <div
           role="menu"
           className={cn(
-            'absolute z-40 mt-2 min-w-48 rounded-card border border-border bg-surface p-1 shadow-pop animate-pop-in',
+            'absolute z-40 mt-2 min-w-48 rounded-card border border-border bg-bg p-1 shadow-pop dark:bg-surface animate-pop-in',
             align === 'right' ? 'right-0' : 'left-0',
           )}
         >
@@ -59,7 +59,7 @@ export function Dropdown({
                   setOpen(false)
                 }}
                 className={cn(
-                  'flex w-full items-center gap-2 rounded-btn px-3 py-2 text-left text-sm hover:bg-surface-2 cursor-pointer [&>svg]:size-4',
+                  'flex w-full items-center gap-2 rounded-btn px-3 py-2 text-left text-sm hover:bg-secondary/12 cursor-pointer [&>svg]:size-4',
                   item.danger ? 'text-danger' : 'text-text',
                 )}
               >

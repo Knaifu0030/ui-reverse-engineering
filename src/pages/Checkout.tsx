@@ -63,7 +63,7 @@ export default function Checkout() {
         <p className="mt-3 max-w-md text-[15px] text-muted">
           Thanks, {values.name.split(' ')[0]}. Order <span className="font-semibold text-text">{order.id}</span> for {formatPrice(order.total)} is on its way. A confirmation was sent to {values.email}.
         </p>
-        <Link to="/shop" className="mt-8 flex h-12 items-center rounded-full bg-white px-7 text-sm font-semibold text-neutral-900 hover:bg-primary-hover">Keep shopping</Link>
+        <Link to="/shop" className="mt-8 flex h-12 items-center rounded-full btn-primary px-7 text-sm font-semibold">Keep shopping</Link>
       </div>
     )
   }
@@ -75,7 +75,7 @@ export default function Checkout() {
       <PageIntro crumbs={[{ label: 'Bag', to: '/cart' }, { label: 'Checkout' }]} title="Secure" accent="checkout" />
       <form onSubmit={onSubmit} noValidate className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_23rem]">
         <div className="space-y-6">
-          <section className="rounded-card border border-white/10 bg-surface p-6">
+          <section className="rounded-card border border-text/10 bg-surface p-6">
             <h2 className="font-display text-xl font-semibold tracking-tight">Delivery details</h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {fields.map((f) => (
@@ -93,13 +93,13 @@ export default function Checkout() {
             </div>
           </section>
 
-          <section className="rounded-card border border-white/10 bg-surface p-6">
+          <section className="rounded-card border border-text/10 bg-surface p-6">
             <h2 className="font-display text-xl font-semibold tracking-tight">Payment</h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Payment method">
               {payments.map(({ id, label, note, icon: Icon }) => (
                 <label
                   key={id}
-                  className={cn('flex cursor-pointer flex-col gap-2 rounded-2xl border p-4 transition-colors', payment === id ? 'border-white bg-white/5' : 'border-white/15 hover:border-white/40')}
+                  className={cn('flex cursor-pointer flex-col gap-2 rounded-2xl border p-4 transition-colors', payment === id ? 'border-secondary bg-secondary/8' : 'border-text/15 hover:border-secondary')}
                 >
                   <input type="radio" name="payment" value={id} checked={payment === id} onChange={() => setPayment(id)} className="sr-only" />
                   <Icon className="size-5" strokeWidth={1.6} />
@@ -114,7 +114,7 @@ export default function Checkout() {
 
         <div className="lg:sticky lg:top-24">
           <OrderSummary subtotal={subtotal} promoApplied={promoApplied}>
-            <ul className="mt-5 space-y-3 border-t border-white/10 pt-5">
+            <ul className="mt-5 space-y-3 border-t border-text/10 pt-5">
               {bag.map((item) => (
                 <li key={item.id} className="flex items-center gap-3 text-sm">
                   <span className="size-11 shrink-0 overflow-hidden rounded-xl bg-surface-2">{item.image && <img src={item.image} alt="" className="size-full object-cover" />}</span>

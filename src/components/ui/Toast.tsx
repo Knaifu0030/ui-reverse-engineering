@@ -35,7 +35,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             role="status"
-            className={cn('flex items-start gap-3 rounded-card border border-border bg-surface p-4 shadow-pop animate-pop-in')}
+            className={cn('flex items-start gap-3 rounded-card border border-border bg-bg p-4 shadow-pop animate-pop-in')}
           >
             {icons[t.type]}
             <p className="flex-1 text-sm">{t.message}</p>

@@ -16,7 +16,7 @@ export function CategoryGrid() {
             <Link
               to={`/shop/${c.slug}`}
               style={{ '--tint': c.accent, '--tint-2': c.accent2 } as CSSProperties}
-              className="group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-card border border-white/10 p-4 transition-[border-color,box-shadow] duration-500 hover:border-(--tint) hover:shadow-[0_0_60px_-18px_var(--tint)] sm:aspect-[4/3] sm:p-6"
+              className="group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-card border border-white/10 p-4 text-white transition-[border-color,box-shadow] duration-500 hover:border-(--tint) hover:shadow-[0_0_60px_-18px_var(--tint)] sm:aspect-[4/3] sm:p-6"
             >
               <img src={c.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <span className="absolute inset-0 bg-linear-to-t from-black/85 via-black/25 to-black/40" />

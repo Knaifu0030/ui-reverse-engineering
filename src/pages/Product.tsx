@@ -58,7 +58,7 @@ function ProductDetail({ id }: { id?: string }) {
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-14">
         <div>
-          <div className="aspect-square overflow-hidden rounded-[1.75rem] border border-white/10 bg-surface">
+          <div className="aspect-square overflow-hidden rounded-[1.75rem] border border-text/10 bg-surface">
             <img src={product.image} alt={`${product.name}, ${views[view].label.toLowerCase()}`} className={cn('size-full object-cover transition-transform duration-500', views[view].className)} />
           </div>
           <div className="mt-3 grid grid-cols-3 gap-3">
@@ -69,7 +69,7 @@ function ProductDetail({ id }: { id?: string }) {
                 onClick={() => setView(i)}
                 aria-label={v.label}
                 aria-pressed={view === i}
-                className={cn('aspect-[4/3] overflow-hidden rounded-2xl border transition-colors cursor-pointer', view === i ? 'border-white' : 'border-white/10 hover:border-white/40')}
+                className={cn('aspect-[4/3] overflow-hidden rounded-2xl border transition-colors cursor-pointer', view === i ? 'border-text' : 'border-text/10 hover:border-secondary')}
               >
                 <img src={product.image} alt="" className={cn('size-full object-cover', v.className)} />
               </button>
@@ -84,7 +84,7 @@ function ProductDetail({ id }: { id?: string }) {
           </div>
           <Price product={product} size="lg" className="mt-4" />
           <p className="mt-1 text-xs text-muted">Inclusive of all taxes</p>
-          <p className="mt-5 max-w-lg text-[15px] text-white/85">{product.blurb}</p>
+          <p className="mt-5 max-w-lg text-[15px] text-text/85">{product.blurb}</p>
 
           <fieldset className="mt-7">
             <legend className="text-sm text-muted">
@@ -98,9 +98,9 @@ function ProductDetail({ id }: { id?: string }) {
                   onClick={() => setColorIndex(i)}
                   aria-label={c.name}
                   aria-pressed={colorIndex === i}
-                  className={cn('flex size-10 items-center justify-center rounded-full border-2 transition-colors cursor-pointer', colorIndex === i ? 'border-white' : 'border-transparent hover:border-white/40')}
+                  className={cn('flex size-10 items-center justify-center rounded-full border-2 transition-colors cursor-pointer', colorIndex === i ? 'border-text' : 'border-transparent hover:border-secondary')}
                 >
-                  <span className="size-7 rounded-full border border-white/20" style={{ background: c.hex }} />
+                  <span className="size-7 rounded-full border border-text/20" style={{ background: c.hex }} />
                 </button>
               ))}
             </div>
@@ -111,7 +111,7 @@ function ProductDetail({ id }: { id?: string }) {
             <button
               type="button"
               onClick={() => add(product, color, qty)}
-              className="flex h-12 flex-1 items-center justify-center gap-2.5 rounded-full bg-white px-7 text-sm font-semibold text-neutral-900 transition-colors hover:bg-primary-hover sm:flex-none cursor-pointer"
+              className="flex h-12 flex-1 items-center justify-center gap-2.5 rounded-full btn-primary px-7 text-sm font-semibold sm:flex-none cursor-pointer"
             >
               <ShoppingBag className="size-4.5" /> Add to bag
             </button>
@@ -120,19 +120,19 @@ function ProductDetail({ id }: { id?: string }) {
               onClick={() => wish(product)}
               aria-label={wished ? 'Remove from wishlist' : 'Save to wishlist'}
               aria-pressed={wished}
-              className="flex size-12 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-white/50 cursor-pointer"
+              className="flex size-12 items-center justify-center rounded-full border border-text/15 btn-quiet cursor-pointer"
             >
               <Heart className={cn('size-5', wished && 'fill-danger text-danger')} />
             </button>
           </div>
 
-          <ul className="mt-8 grid gap-3 border-t border-white/10 pt-6 text-sm sm:grid-cols-3">
+          <ul className="mt-8 grid gap-3 border-t border-text/10 pt-6 text-sm sm:grid-cols-3">
             {[
               [Truck, 'Free delivery in 2–4 days'],
               [ShieldCheck, '2-year warranty'],
               [RotateCcw, '30-day returns'],
             ].map(([Icon, text]) => (
-              <li key={text as string} className="flex items-center gap-2.5 text-white/85">
+              <li key={text as string} className="flex items-center gap-2.5 text-text/85">
                 <Icon className="size-4.5 shrink-0 text-muted" strokeWidth={1.6} /> {text as string}
               </li>
             ))}
@@ -152,7 +152,7 @@ function ProductDetail({ id }: { id?: string }) {
         />
         <div className="max-w-3xl pt-6" role="tabpanel">
           {tab === 'overview' && (
-            <div className="space-y-4 text-[15px] text-white/85">
+            <div className="space-y-4 text-[15px] text-text/85">
               <p>{product.blurb} Designed by {product.brand} and checked by our team before it ships.</p>
               <ul className="space-y-2">
                 {product.specs.map(([label, value]) => (
@@ -167,7 +167,7 @@ function ProductDetail({ id }: { id?: string }) {
             </div>
           )}
           {tab === 'specs' && (
-            <dl className="divide-y divide-white/10 rounded-card border border-white/10">
+            <dl className="divide-y divide-text/10 rounded-card border border-text/10">
               {[['Brand', product.brand], ...product.specs, ['Colours', product.colors.map((c) => c.name).join(', ')]].map(([label, value]) => (
                 <div key={label} className="grid grid-cols-[9rem_1fr] gap-4 px-5 py-3.5 text-sm">
                   <dt className="text-muted">{label}</dt>
@@ -179,12 +179,12 @@ function ProductDetail({ id }: { id?: string }) {
           {tab === 'reviews' && (
             <ul className="space-y-4">
               {reviews.map((r) => (
-                <li key={r.name} className="rounded-card border border-white/10 bg-surface p-5">
+                <li key={r.name} className="rounded-card border border-text/10 bg-surface p-5">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-semibold">{r.name}</span>
                     <Rating value={r.stars} />
                   </div>
-                  <p className="mt-2 text-sm text-white/85">{r.text}</p>
+                  <p className="mt-2 text-sm text-text/85">{r.text}</p>
                 </li>
               ))}
             </ul>

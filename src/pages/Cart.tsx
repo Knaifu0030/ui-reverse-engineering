@@ -32,17 +32,17 @@ export default function Cart() {
       </PageIntro>
 
       {bag.length === 0 ? (
-        <div className="rounded-card border border-white/10 bg-surface">
+        <div className="rounded-card border border-text/10 bg-surface">
           <EmptyState
             icon={<ShoppingBag />}
             title="Your bag is empty"
             description="Find something you like and it will show up here."
-            action={<Link to="/shop" className="mt-2 flex h-11 items-center rounded-full bg-white px-6 text-sm font-semibold text-neutral-900 hover:bg-primary-hover">Start shopping</Link>}
+            action={<Link to="/shop" className="mt-2 flex h-11 items-center rounded-full btn-primary px-6 text-sm font-semibold">Start shopping</Link>}
           />
         </div>
       ) : (
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_23rem]">
-          <ul className="divide-y divide-white/10 rounded-card border border-white/10 bg-surface">
+          <ul className="divide-y divide-text/10 rounded-card border border-text/10 bg-surface">
             {bag.map((item) => (
               <li key={item.id} className="flex gap-4 p-4 sm:p-5">
                 <Link to={item.href ?? '#'} className="size-20 shrink-0 overflow-hidden rounded-2xl bg-surface-2 sm:size-24">
@@ -85,14 +85,14 @@ export default function Cart() {
                       placeholder="Promo code"
                       aria-label="Promo code"
                       aria-invalid={!!codeError}
-                      className="h-11 min-w-0 flex-1 rounded-full border border-white/15 bg-transparent px-4 text-sm uppercase outline-none placeholder:text-muted placeholder:normal-case focus:border-white/60"
+                      className="h-11 min-w-0 flex-1 rounded-full border border-text/15 bg-transparent px-4 text-sm uppercase outline-none placeholder:text-muted placeholder:normal-case focus:border-text/60"
                     />
-                    <button type="submit" className="h-11 rounded-full border border-white/15 px-5 text-sm font-semibold hover:border-white/60 cursor-pointer">Apply</button>
+                    <button type="submit" className="h-11 rounded-full border border-text/15 px-5 text-sm font-semibold btn-quiet cursor-pointer">Apply</button>
                   </div>
                   {codeError ? <p role="alert" className="mt-2 text-xs text-danger">{codeError}</p> : <p className="mt-2 text-xs text-muted">Try {PROMO_CODE} for 10% off.</p>}
                 </form>
               )}
-              <Link to="/checkout" className="mt-5 flex h-12 items-center justify-center gap-2 rounded-full bg-white text-sm font-semibold text-neutral-900 transition-colors hover:bg-primary-hover">
+              <Link to="/checkout" className="mt-5 flex h-12 items-center justify-center gap-2 rounded-full btn-primary text-sm font-semibold">
                 Checkout <ArrowRight className="size-4" />
               </Link>
               <Link to="/shop" className="mt-3 block text-center text-[13px] font-semibold text-muted hover:text-text">Continue shopping</Link>
