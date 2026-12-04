@@ -18,7 +18,7 @@
 | Animation | CSS 3D transforms, CSS keyframes, `@property` colour tweening, a small `requestAnimationFrame` loop | No animation library needed; smooth and light |
 | Routing | React Router 7 | Multi-screen navigation, protected routes |
 | Icons | lucide-react | Consistent icon set |
-| Fonts | Inter (UI), Playfair Display italic (accent word, numerals) | Closest match to the reference typography |
+| Fonts | Inter (UI), Inter Tight (hero copy), Instrument Serif italic (accent word, numerals) | Closest match to the reference typography, chosen by description since the font name was not visible |
 | Screenshots / QA | Playwright (`npm run screenshots`) | Captures every screen at 3 breakpoints + each hero state |
 | AI assistant | Claude Code | Turning written descriptions and hand sketches into code |
 | Hosting | _Vercel / Netlify_ | Static hosting with SPA rewrites |
@@ -51,8 +51,9 @@
 ### Home hero
 - **Per-category content** — counter (`03 / 06`), category label, two-line headline (bold sans + italic serif),
   tagline and "Shop …" button all change with the active category, with a staggered rise-in transition.
-- **3D card ring** — cards sit on a circle in 3D space, slightly tilted and gently floating; three are visible
-  at a time and the ring turns the shortest way to the selected card.
+- **3D card ring** — cards sit on a level glowing plate in 3D space, each leaning slightly and gently floating;
+  three are visible at a time and the ring turns the shortest way to the selected card. The ring scales to
+  fit the space available (width and height).
 - **Colour switching** — card outline, floor ring, glow, label, button arrow and watermark tween to the active
   category's colour (purple, navy, gold, turquoise, pink, sky blue).
 - **Glossy cards** — fixed sheen, a light band that sweeps across on hover, a glare that follows the pointer,
@@ -64,7 +65,8 @@
 - **Drag the ring** — drag horizontally (mouse or touch) to rotate; it snaps to the nearest card. Side cards
   can also be clicked.
 - **Scroll cue** — thin vertical line with a looping fill animation.
-- **Watermark** — large outlined NEXORA lettering behind the rail, tinted with the active colour.
+- **Watermark** — large, very faint lowercase "nexora" lettering centred behind the rail, fading in from the
+  left and tinted with the active colour.
 
 ### Sign in
 - Email/password form with inline validation messages, show/hide password, loading state and a
@@ -92,6 +94,7 @@
 | Glow shadows on 3D-transformed cards rendered as hard-edged boxes | Replaced outer box-shadows with a radial-gradient halo layer behind each card |
 | A class named `ring` drew an unexpected white box | It collided with Tailwind's `ring` utility; renamed the component classes to `orbit-*` |
 | Keeping the 6-second timer, hover-hold and click behaviour in sync | Single source of truth: the CSS progress animation; React only stores step, restart key and paused flag |
+| Ring had to stay clear of the text and category list at every screen size | The ring measures its container (`ResizeObserver`) and scales to fit both width and height |
 | Verifying animation-heavy UI quickly | Scripted Playwright run that checks auto-advance timing, hover-hold, drag and click, plus per-state screenshots |
 
 ## 5. Screenshots

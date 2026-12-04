@@ -46,48 +46,48 @@ export function Hero() {
       style={{ '--accent': current.accent, '--accent-2': current.accent2, '--rail-duration': `${SLIDE_SECONDS}s` } as CSSProperties}
     >
       <span className="hero-watermark" aria-hidden>
-        NEXORA
+        nexora
       </span>
 
       <div className="container-page relative grid flex-1 items-center gap-y-2 pt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-4">
-        <div key={active} className="hero-rise relative z-10 lg:-mt-16" aria-live="polite">
-          <p className="flex items-center gap-3 text-sm">
-            <span className="font-serif font-bold tracking-wide">
+        <div key={active} className="hero-rise relative z-10 font-display lg:-mt-16" aria-live="polite">
+          <p className="flex items-center gap-3 text-[13px]">
+            <span className="font-serif text-base tracking-wide">
               {pad2(active + 1)} <span className="text-muted">/ {pad2(N)}</span>
             </span>
             <span className="h-px w-14 bg-white/40 sm:w-20" />
-            <span className="font-extrabold tracking-[0.14em] uppercase" style={{ color: 'var(--accent)' }}>
+            <span className="font-semibold tracking-[0.16em] uppercase" style={{ color: 'var(--accent)' }}>
               {current.name}
             </span>
           </p>
 
-          <h1 className="mt-4 text-[clamp(3rem,6.4vw,6.25rem)] leading-[0.98] font-extrabold tracking-tight">
+          <h1 className="mt-3 text-[clamp(2.75rem,5vw,4.75rem)] leading-[0.94] font-semibold tracking-[-0.035em]">
             {current.headline}
-            <span className="block pb-2 font-serif font-medium italic tracking-normal">{current.headlineAccent}</span>
+            <span className="block pb-2 font-serif text-[1.06em] font-normal italic tracking-[-0.02em]">{current.headlineAccent}</span>
           </h1>
 
-          <p className="mt-3 text-base font-semibold text-balance text-muted sm:text-lg lg:whitespace-nowrap">{current.tagline}</p>
+          <p className="mt-2 text-[15px] font-medium text-balance text-muted sm:text-base lg:whitespace-nowrap">{current.tagline}</p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 whitespace-nowrap lg:flex-nowrap">
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4 whitespace-nowrap lg:flex-nowrap">
             <Link
               to={`/shop/${current.slug}`}
-              className="group inline-flex h-13 items-center gap-4 rounded-full bg-white py-1.5 pr-1.5 pl-6 text-[15px] font-bold text-neutral-900 transition-transform hover:-translate-y-0.5"
+              className="group inline-flex h-12 items-center gap-3 rounded-full bg-white py-1.5 pr-1.5 pl-5 text-sm font-semibold text-neutral-900 transition-transform hover:-translate-y-0.5"
             >
               Shop {current.name}
               <span
-                className="flex size-10 items-center justify-center rounded-full text-white transition-transform group-hover:translate-x-0.5"
+                className="flex size-9 items-center justify-center rounded-full text-white transition-transform group-hover:translate-x-0.5"
                 style={{ background: 'var(--accent)' }}
               >
-                <ArrowRight className="size-5" />
+                <ArrowRight className="size-4.5" />
               </span>
             </Link>
-            <Link to="/shop" className="text-[15px] font-bold underline-offset-4 hover:underline">
+            <Link to="/shop" className="text-sm font-semibold underline-offset-4 hover:underline">
               Browse all {N} categories
             </Link>
           </div>
         </div>
 
-        <div className="relative h-84 sm:h-104 lg:h-auto lg:min-h-120 lg:translate-x-6 lg:self-stretch">
+        <div className="relative h-84 sm:h-104 lg:h-auto lg:min-h-104 lg:translate-x-8 lg:self-stretch">
           <RingCarousel items={categories} step={step} onShift={shift} onSelect={select} onDragChange={setDragging} />
         </div>
       </div>

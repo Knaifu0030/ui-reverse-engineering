@@ -44,9 +44,9 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-30 bg-bg/85 backdrop-blur-md">
       <div className="container-page flex h-topbar items-center gap-4 xl:gap-8">
-        <Link to="/" className="flex shrink-0 items-center gap-3" aria-label={`${siteName} home`}>
-          <span className="flex size-10 items-center justify-center rounded-xl bg-white text-xl font-extrabold text-bg">N</span>
-          <span className="text-2xl font-extrabold tracking-tight">{siteName}</span>
+        <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${siteName} home`}>
+          <span className="flex size-9 items-center justify-center rounded-[0.65rem] bg-white text-lg font-extrabold text-bg">N</span>
+          <span className="text-lg font-semibold tracking-tight lowercase">{siteName}</span>
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex xl:ml-2 xl:gap-9" aria-label="Main">

@@ -24,21 +24,21 @@
 .hero-watermark {
   position: absolute;
   z-index: -1;
-  left: 12%;
-  bottom: -0.16em;
-  font-size: clamp(5rem, 13.5vw, 14rem);
-  font-weight: 800;
+  left: 50%;
+  bottom: -0.2em;
+  transform: translateX(-50%);
+  font-size: clamp(5rem, 15vw, 15.5rem);
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.03em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
-  color: color-mix(in srgb, var(--accent) 4%, transparent);
-  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) 20%, transparent);
+  color: color-mix(in srgb, var(--accent) 3%, transparent);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 13%, transparent);
+  /* Fades in from the left: the first letters are barely there. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 4%, rgb(0 0 0 / 0.18) 42%, #000 82%);
+  mask-image: linear-gradient(90deg, transparent 4%, rgb(0 0 0 / 0.18) 42%, #000 82%);
   user-select: none;
   pointer-events: none;
-}
-
-@media (max-width: 639px) {
-  .hero-watermark { opacity: 0.5; }
 }
 
 /* ---------- Text block ---------- */
@@ -55,7 +55,8 @@
 
 /* ---------- Ring carousel ---------- */
 .orbit {
-  --s: 0.56;
+  --s: 0.6;
+  --card-tilt: 3deg;
   position: absolute;
   inset: 0;
   cursor: grab;
@@ -64,10 +65,10 @@
   -webkit-user-select: none;
 }
 .orbit[data-dragging='true'] { cursor: grabbing; }
-@media (min-width: 640px) { .orbit { --s: 0.72; } }
-@media (min-width: 1024px) { .orbit { --s: 0.8; } }
-@media (min-width: 1280px) { .orbit { --s: 0.95; } }
-@media (min-width: 1536px) { .orbit { --s: 1.05; } }
+/* --s (overall scale) is set from the container size by RingCarousel; these are pre-JS fallbacks. */
+@media (min-width: 640px) { .orbit { --s: 0.78; } }
+@media (min-width: 1024px) { .orbit { --s: 0.9; } }
+@media (min-width: 1280px) { .orbit { --s: 1.1; } }
 
 .orbit-glow {
   position: absolute;
@@ -75,7 +76,7 @@
   top: 50%;
   width: calc(880px * var(--s));
   height: calc(620px * var(--s));
-  transform: translate(-50%, -42%);
+  transform: translate(-50%, -47%);
   background:
     radial-gradient(50% 50% at 50% 62%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 72%),
     radial-gradient(40% 36% at 60% 30%, color-mix(in srgb, var(--accent-2) 30%, transparent), transparent 75%);
@@ -94,15 +95,15 @@
   50% { transform: translateY(8px); }
 }
 
-/* Slightly tilted to the right and seen from a little above. */
+/* The plate is level, seen from a little above; only the cards lean (see --card-tilt). */
 .orbit-tilt {
   position: absolute;
   left: 50%;
-  top: 46%;
+  top: 38%;
   width: 0;
   height: 0;
   transform-style: preserve-3d;
-  transform: scale3d(var(--s), var(--s), var(--s)) rotateZ(-5deg) rotateX(-13deg);
+  transform: scale3d(var(--s), var(--s), var(--s)) rotateX(-13deg);
 }
 
 .orbit-floor,
@@ -112,11 +113,11 @@
   pointer-events: none;
 }
 .orbit-floor {
-  width: 840px;
-  height: 840px;
-  left: -420px;
-  top: -420px;
-  transform: translateY(212px) rotateX(90deg);
+  width: 770px;
+  height: 770px;
+  left: -385px;
+  top: -385px;
+  transform: translateY(198px) rotateX(90deg);
   border: 2px solid var(--accent);
   background: radial-gradient(closest-side, transparent 48%, color-mix(in srgb, var(--accent) 26%, transparent) 100%);
   box-shadow:
@@ -124,16 +125,16 @@
     inset 0 0 90px color-mix(in srgb, var(--accent-2) 45%, transparent);
 }
 .orbit-floor-inner {
-  width: 560px;
-  height: 560px;
-  left: -280px;
-  top: -280px;
-  transform: translateY(212px) rotateX(90deg);
+  width: 520px;
+  height: 520px;
+  left: -260px;
+  top: -260px;
+  transform: translateY(198px) rotateX(90deg);
   border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
   animation: orbit-spin 40s linear infinite;
 }
 @keyframes orbit-spin {
-  to { transform: translateY(212px) rotateX(90deg) rotateZ(360deg); }
+  to { transform: translateY(198px) rotateX(90deg) rotateZ(360deg); }
 }
 
 .orbit-slot {
@@ -149,12 +150,13 @@
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
+  transform: rotateZ(var(--card-tilt));
   animation: card-float 5.5s ease-in-out infinite;
   animation-delay: calc(var(--i) * -0.9s);
 }
 @keyframes card-float {
-  0%, 100% { transform: translateY(-7px); }
-  50% { transform: translateY(7px); }
+  0%, 100% { transform: translateY(-7px) rotateZ(var(--card-tilt)); }
+  50% { transform: translateY(7px) rotateZ(var(--card-tilt)); }
 }
 
 .orbit-card {
@@ -247,8 +249,7 @@
   top: 18px;
   left: 22px;
   font-family: var(--font-serif);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 19px;
   color: color-mix(in srgb, var(--accent) 70%, #fff);
 }
 .orbit-card__icon {
@@ -304,8 +305,8 @@
 .rail-num {
   display: block;
   font-family: var(--font-serif);
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
   transition: color 0.4s ease;
 }
 

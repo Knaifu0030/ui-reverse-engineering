@@ -5,6 +5,8 @@ const RADIUS = 330 // px, distance of each card from the ring centre
 const SPACING = 50 // degrees between neighbouring cards
 const PX_PER_STEP = 230 // drag distance that moves the ring by one card
 const DRAG_THRESHOLD = 6
+/** Design footprint of the ring at scale 1; the ring scales to fit its container. */
+const FIT = { width: 660, height: 580, min: 0.5, max: 1.3 }
 
 /** Wrap x into [-n/2, n/2) so each card takes the shortest way round. */
 const wrap = (x: number, n: number) => ((((x + n / 2) % n) + n) % n) - n / 2
@@ -26,6 +28,7 @@ interface RingCarouselProps {
 export function RingCarousel({ items, step, onShift, onSelect, onDragChange }: RingCarouselProps) {
   const n = items.length
   const active = ((step % n) + n) % n
+  const root = useRef<HTMLDivElement>(null)
   const slots = useRef<(HTMLDivElement | null)[]>([])
   const pos = useRef(step)
   const target = useRef(step)
@@ -36,6 +39,21 @@ export function RingCarousel({ items, step, onShift, onSelect, onDragChange }: R
   useEffect(() => {
     target.current = step
   }, [step])
+
+  // Scale the whole ring to the space it is given (both width and height).
+  useLayoutEffect(() => {
+    const el = root.current
+    if (!el) return
+    const fit = () => {
+      const { width, height } = el.getBoundingClientRect()
+      const s = Math.min(FIT.max, Math.max(FIT.min, Math.min(width / FIT.width, height / FIT.height)))
+      el.style.setProperty('--s', s.toFixed(3))
+    }
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   useLayoutEffect(() => {
     let raf = 0
@@ -100,6 +118,7 @@ export function RingCarousel({ items, step, onShift, onSelect, onDragChange }: R
 
   return (
     <div
+      ref={root}
       className="orbit"
       data-dragging={dragging}
       onPointerDown={onPointerDown}
