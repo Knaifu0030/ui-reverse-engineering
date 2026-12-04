@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { PublicLayout } from '@/components/layout/PublicLayout'
 import { ScrollToTop } from '@/components/layout/ScrollToTop'
-import { ToastProvider } from '@/components/ui'
+import { Cursor, ToastProvider } from '@/components/ui'
 import { AuthProvider } from '@/lib/auth'
 import { StoreProvider } from '@/lib/store'
 import Cart from '@/pages/Cart'
@@ -22,6 +22,7 @@ export default function App() {
         <ToastProvider>
           <BrowserRouter>
             <ScrollToTop />
+            <Cursor />
             <Routes>
               <Route element={<PublicLayout />}>
                 <Route index element={<Home />} />

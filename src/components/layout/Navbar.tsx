@@ -46,7 +46,27 @@ function SearchField({ className }: { className?: string }) {
   )
 }
 
-/** Store navbar: logo, Shop dropdown + links, search, wishlist, bag, sign in / account. Collapses to a menu below lg. */
+/** True after scrolling down the page; false again as soon as the user scrolls back up a little. */
+function useScrolledDown() {
+  const [down, setDown] = useState(false)
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (Math.abs(y - last) < 6) return
+      setDown(y > last && y > 140)
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+  return down
+}
+
+/** Store navbar: logo, Shop dropdown + links, search, wishlist, bag, sign in / account. Collapses to a menu below lg.
+ * Slides away while scrolling down and returns on the first scroll up. */
 export function Navbar({ dark = false }: { dark?: boolean }) {
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -54,13 +74,20 @@ export function Navbar({ dark = false }: { dark?: boolean }) {
   const { user, logout } = useAuth()
   const { bagCount, wishlist } = useStore()
   const toast = useToast()
+  const tucked = useScrolledDown() && !open
 
   useEffect(() => {
     setOpen(false)
   }, [pathname])
 
   return (
-    <header className={cn('sticky top-0 z-30 border-b bg-bg/85 backdrop-blur-md transition-colors duration-300', dark ? 'theme-dark border-transparent' : 'border-text/10')}>
+    <header
+      className={cn(
+        'sticky top-0 z-30 border-b bg-bg/85 backdrop-blur-md transition-[translate,background-color,border-color] duration-300 focus-within:translate-y-0',
+        dark ? 'theme-dark border-transparent' : 'border-text/10',
+        tucked && '-translate-y-full',
+      )}
+    >
       <div className="container-page flex h-topbar items-center gap-4 xl:gap-8">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${siteName} home`}>
           <span className="flex size-9 items-center justify-center rounded-[0.65rem] bg-text text-lg font-extrabold text-bg">N</span>

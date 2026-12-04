@@ -23,8 +23,10 @@ Import alias `@/` → `src/`.
   (currency: change once here), `useLocalState`, `useCountdown`.
 - `src/components/hero/` — home hero: `Hero` (state: step/cycle/paused), `RingCarousel` (3D draggable card ring, rAF-driven, scales to its container), `CategoryRail` (6s CSS progress line drives autoplay via `animationend`), `hero.css`. Don't name a class `ring` — it collides with Tailwind's `ring` utility (use `orbit-*`).
 - `src/components/home/` — sections below the hero. `src/components/shop/` — ProductCard, ProductGrid, Price, Rating, QuantityStepper, OrderSummary, `useProductActions`.
-- `src/components/layout/` — AnnouncementBar, Navbar, Footer, PublicLayout, PageIntro (breadcrumb + title), ScrollToTop.
-- `src/components/ui/` — primitives (Button, Input, Dropdown, Tabs, Toast, Avatar, EmptyState, Spinner, SectionHeading).
+- `src/components/layout/` — AnnouncementBar, Navbar (hides on scroll down, returns on scroll up), Footer (dark, silver wordmark), PublicLayout, PageIntro (breadcrumb + title), ScrollToTop.
+- `src/components/ui/` — primitives (Button, Input, Dropdown, Tabs, Toast, Avatar, EmptyState, Spinner, SectionHeading, Cursor).
+  `Cursor` is the circle pointer (mounted once in `App`; styles under `.site-cursor` in `index.css`); it goes purple over
+  anything matching its `CLICKABLE` selector, so new clickable non-button elements need `role="button"`.
 - `src/pages/` — one file per screen (Home, Shop, Product, Cart, Checkout, Wishlist, PcBuilder, Login, NotFound).
 - `public/images/hero` (ring-card photos, named by category slug) and `public/images/products` — Unsplash photos.
   Only `images.unsplash.com` is reachable from the cloud session; `unsplash.com` search is not.

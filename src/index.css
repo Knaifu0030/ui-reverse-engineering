@@ -109,3 +109,39 @@
 @keyframes pop-in { from { opacity: 0; transform: translateY(4px) scale(.98) } to { opacity: 1; transform: none } }
 @utility animate-fade-in { animation: fade-in .15s ease-out; }
 @utility animate-pop-in { animation: pop-in .18s ease-out; }
+
+/* Brushed-silver lettering for the footer wordmark. */
+@utility silver-text {
+  background: linear-gradient(180deg, #ffffff 8%, #d9d9df 34%, #8f8f99 54%, #c9c9d1 72%, #6e6e78 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/*
+ * Circle cursor (see components/ui/Cursor.tsx). White + difference blending keeps it visible on both the
+ * dark hero and the white pages; over clickable things it switches to solid purple.
+ */
+html.custom-cursor, html.custom-cursor * { cursor: none !important; }
+.site-cursor {
+  position: fixed; inset: 0; z-index: 100; pointer-events: none;
+  opacity: 0; transition: opacity .2s;
+  mix-blend-mode: difference;
+}
+.site-cursor[data-visible='true'] { opacity: 1; }
+.site-cursor[data-hover='true'] { mix-blend-mode: normal; }
+.site-cursor__slot { position: absolute; top: 0; left: 0; will-change: transform; }
+.site-cursor__ring, .site-cursor__dot {
+  position: absolute; border-radius: 9999px; translate: -50% -50%;
+  transition: scale .25s cubic-bezier(.2, .8, .2, 1), background-color .2s, border-color .2s;
+}
+.site-cursor__ring { width: 2.25rem; height: 2.25rem; border: 1.5px solid #fff; }
+.site-cursor__dot { width: .4rem; height: .4rem; background: #fff; }
+.site-cursor[data-hover='true'] .site-cursor__ring {
+  scale: 1.45;
+  border-color: var(--color-secondary);
+  background: color-mix(in srgb, var(--color-secondary) 28%, transparent);
+}
+.site-cursor[data-hover='true'] .site-cursor__dot { background: var(--color-secondary); }
+.site-cursor[data-down='true'] .site-cursor__ring { scale: .8; }
+@media print { .site-cursor { display: none; } }

@@ -25,7 +25,7 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-text/10 bg-surface">
+    <footer className="theme-dark overflow-hidden bg-[#111113]">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link to="/" className="flex items-center gap-2.5" aria-label={`${siteName} home`}>
@@ -40,7 +40,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {col.links.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-sm text-text/85 transition-colors hover:text-primary-hover hover:underline hover:underline-offset-4">
+                  <Link to={l.to} className="text-sm text-text/85 transition-colors hover:text-secondary hover:underline hover:underline-offset-4">
                     {l.label}
                   </Link>
                 </li>
@@ -55,6 +55,12 @@ export function Footer() {
           <span>Product photos: Unsplash</span>
         </p>
       </div>
+      <p
+        aria-hidden
+        className="silver-text -mb-[0.08em] text-center font-display text-[clamp(5rem,23vw,22rem)] leading-none font-semibold tracking-[-0.05em] lowercase select-none"
+      >
+        {siteName}
+      </p>
     </footer>
   )
 }
