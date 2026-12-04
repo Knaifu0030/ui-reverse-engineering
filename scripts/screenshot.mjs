@@ -12,11 +12,11 @@ import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync } from 'node:fs'
 import { chromium } from 'playwright'
 
-// Keep in sync with src/App.tsx. `auth: true` routes are captured while logged in.
+// Keep in sync with src/App.tsx. Only screens recreated from the reference are listed.
+// `heroStates: true` also captures the home hero once per category (desktop viewport only).
 const ALL_ROUTES = [
-  { path: '/', name: 'home' },
+  { path: '/', name: 'home', heroStates: true },
   { path: '/login', name: 'login' },
-  { path: '/app', name: 'dashboard', auth: true },
 ]
 
 const VIEWPORTS = [
@@ -68,6 +68,19 @@ try {
       const file = `${OUT}/${r.name}-${vp.name}.png`
       await page.screenshot({ path: file, fullPage: true })
       console.log('✓', file)
+
+      if (r.heroStates && vp.name === 'desktop') {
+        const items = page.locator('.rail-item')
+        for (let i = 0; i < (await items.count()); i++) {
+          const label = (await items.nth(i).innerText()).split('\n').pop().trim().toLowerCase()
+          await items.nth(i).click()
+          await page.mouse.move(vp.width / 2, 320) // leave the rail so the progress line runs
+          await page.waitForTimeout(1800)
+          const shot = `${OUT}/hero-${String(i + 1).padStart(2, '0')}-${label}.png`
+          await page.screenshot({ path: shot })
+          console.log('✓', shot)
+        }
+      }
     }
     if (errors.length) console.warn(`  console errors @ ${vp.name}:\n   - ` + errors.join('\n   - '))
     await ctx.close()

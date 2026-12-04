@@ -21,7 +21,8 @@ Import alias `@/` → `src/`.
 - `src/components/layout/Navbar.tsx`, `AnnouncementBar.tsx` — storefront header.
 - `src/pages/` — one file per screen. `Placeholder` keeps unbuilt nav links working.
 - `src/lib/auth.tsx` — mock auth (localStorage). `useLocalState` — persisted state for mock CRUD.
-- `scripts/screenshot.mjs` — screenshots every route at 1440/768/390. Keep its ROUTES in sync with `App.tsx`.
+- `scripts/screenshot.mjs` — screenshots recreated screens at 1440/768/390 plus one hero shot per category. Add each newly recreated screen to its ROUTES.
+- `docs/REPORT.md` (implementation report, incl. status table) and `docs/SCREENSHOTS.md` (gallery) are submission deliverables.
 
 ## Workflow per description prompt
 1. Update tokens if global style info was given.
@@ -30,7 +31,9 @@ Import alias `@/` → `src/`.
 4. Check responsive behaviour (mobile nav, stacking grids, scrollable tables).
 5. `npm run build` must pass, then `ROUTES=/path npm run screenshots` and look at the PNGs;
    describe our result back to the user so they can compare against the reference.
-6. Commit small and often; push to the working branch.
+6. After each finished screen/feature: run `npm run build && npm run screenshots`, commit the refreshed
+   PNGs, and update `docs/REPORT.md` (features, challenges, status table) and `docs/SCREENSHOTS.md`.
+7. Commit small and often; push to the working branch.
 
 ## Rules
 - Original code only (no copying reference source). Placeholder images/logos.
