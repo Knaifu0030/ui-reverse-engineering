@@ -1,30 +1,43 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { ChevronDown, Heart, Menu, Search, ShoppingBag, X } from 'lucide-react'
-import { Dropdown } from '@/components/ui'
+import { ChevronDown, Heart, LogOut, Menu, Search, ShoppingBag, X } from 'lucide-react'
+import { Avatar, Dropdown, useToast } from '@/components/ui'
 import { categories } from '@/data/categories'
 import { publicNav, siteName } from '@/data/nav'
+import { useAuth } from '@/lib/auth'
+import { useStore } from '@/lib/store'
 import { cn } from '@/lib/cn'
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   cn('text-base font-bold transition-colors hover:text-white', isActive ? 'text-white' : 'text-white/85')
 
 const iconButton =
-  'flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 cursor-pointer'
+  'relative flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 cursor-pointer'
+
+function CountBadge({ count }: { count: number }) {
+  if (count === 0) return null
+  return (
+    <span className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-neutral-950">
+      {count > 99 ? '99+' : count}
+    </span>
+  )
+}
 
 function SearchField({ className }: { className?: string }) {
   const navigate = useNavigate()
+  const { search } = useLocation()
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const q = new FormData(e.currentTarget).get('q')?.toString().trim()
     navigate(q ? `/shop?q=${encodeURIComponent(q)}` : '/shop')
   }
   return (
-    <form role="search" onSubmit={onSubmit} className={cn('relative', className)}>
+    <form role="search" onSubmit={onSubmit} key={search} className={cn('relative', className)}>
       <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-white" />
       <input
         name="q"
         type="search"
+        defaultValue={new URLSearchParams(search).get('q') ?? ''}
         placeholder="Search devices, brands…"
         aria-label="Search devices, brands"
         className="h-10 w-full rounded-full bg-white/15 pr-4 pl-10.5 text-sm text-white outline-none transition-colors placeholder:text-white/70 focus:bg-white/20 focus:ring-2 focus:ring-white/30"
@@ -33,13 +46,18 @@ function SearchField({ className }: { className?: string }) {
   )
 }
 
-/** Store navbar: logo, Shop dropdown + links, search, wishlist, bag, sign in. Collapses to a menu below lg. */
+/** Store navbar: logo, Shop dropdown + links, search, wishlist, bag, sign in / account. Collapses to a menu below lg. */
 export function Navbar() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
+  const { user, logout } = useAuth()
+  const { bagCount, wishlist } = useStore()
+  const toast = useToast()
 
-  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
 
   return (
     <header className="sticky top-0 z-30 bg-bg/85 backdrop-blur-md">
@@ -74,16 +92,38 @@ export function Navbar() {
           <SearchField className="mr-1 hidden w-56 lg:block xl:w-72" />
           <Link to="/wishlist" aria-label="Wishlist" className={iconButton}>
             <Heart className="size-5.5" />
+            <CountBadge count={wishlist.length} />
           </Link>
-          <Link to="/cart" aria-label="Bag" className={iconButton}>
+          <Link to="/cart" aria-label={`Bag, ${bagCount} items`} className={iconButton}>
             <ShoppingBag className="size-5.5" />
+            <CountBadge count={bagCount} />
           </Link>
-          <Link
-            to="/login"
-            className="ml-1 hidden h-10 items-center rounded-full bg-white px-5 text-sm font-bold text-neutral-900 transition-colors hover:bg-primary-hover sm:flex"
-          >
-            Sign in
-          </Link>
+          {user ? (
+            <Dropdown
+              className="ml-1"
+              trigger={
+                <button className="flex rounded-full cursor-pointer" aria-label="Account menu">
+                  <Avatar name={user.name} className="size-10 bg-white text-neutral-900" />
+                </button>
+              }
+              items={[
+                { label: <span className="font-semibold">{user.name}</span> },
+                { divider: true, label: '' },
+                { label: 'Wishlist', icon: <Heart />, onClick: () => navigate('/wishlist') },
+                { label: 'Bag', icon: <ShoppingBag />, onClick: () => navigate('/cart') },
+                { divider: true, label: '' },
+                { label: 'Sign out', icon: <LogOut />, danger: true, onClick: () => { logout(); toast('Signed out', 'info') } },
+              ]}
+            />
+          ) : (
+            <Link
+              to="/login"
+              state={{ from: pathname }}
+              className="ml-1 hidden h-10 items-center rounded-full bg-white px-5 text-sm font-bold text-neutral-900 transition-colors hover:bg-primary-hover sm:flex"
+            >
+              Sign in
+            </Link>
+          )}
           <button className={cn(iconButton, 'lg:hidden')} aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
@@ -109,9 +149,11 @@ export function Navbar() {
                 {n.label}
               </Link>
             ))}
-            <Link to="/login" className="mt-3 flex h-11 items-center justify-center rounded-full bg-white text-sm font-bold text-neutral-900 sm:hidden">
-              Sign in
-            </Link>
+            {!user && (
+              <Link to="/login" className="mt-3 flex h-11 items-center justify-center rounded-full bg-white text-sm font-bold text-neutral-900 sm:hidden">
+                Sign in
+              </Link>
+            )}
           </div>
         </nav>
       )}

@@ -49,7 +49,7 @@
 }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: var(--spacing-topbar); }
   body {
     @apply bg-bg text-text font-sans antialiased;
   }

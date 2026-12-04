@@ -106,10 +106,10 @@ export function Hero() {
           <MousePointer2 className="size-4 text-white" />
           Drag the ring
         </p>
-        <div className="hidden shrink-0 items-end gap-3 text-xs font-semibold tracking-[0.2em] text-muted uppercase md:flex">
+        <a href="#explore" className="hidden shrink-0 items-end gap-3 text-xs font-semibold tracking-[0.2em] text-muted uppercase transition-colors hover:text-text md:flex">
           <span className="scroll-cue__line" />
           <span className="pb-1">Scroll</span>
-        </div>
+        </a>
       </div>
     </section>
   )

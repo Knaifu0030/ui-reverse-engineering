@@ -141,7 +141,7 @@ export function RingCarousel({ items, step, onShift, onSelect, onDragChange }: R
                   <span className="orbit-halo" />
                   <button
                     type="button"
-                    className="orbit-card"
+                    className={item.image ? 'orbit-card orbit-card--photo' : 'orbit-card'}
                     aria-label={`Show ${item.name}`}
                     onClick={() => !suppressClick.current && onSelect(i)}
                     onPointerMove={(e) => {
@@ -152,7 +152,10 @@ export function RingCarousel({ items, step, onShift, onSelect, onDragChange }: R
                   >
                     <span className="orbit-card__index">{pad2(i + 1)}</span>
                     {item.image ? (
-                      <img className="orbit-card__img" src={item.image} alt={item.name} draggable={false} />
+                      <>
+                        <img className="orbit-card__img" src={item.image} alt="" draggable={false} />
+                        <span className="orbit-card__shade" />
+                      </>
                     ) : (
                       <Icon className="orbit-card__icon" strokeWidth={1.1} aria-hidden />
                     )}

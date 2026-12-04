@@ -3,13 +3,13 @@ import { Cable, Headphones, Laptop, Smartphone, Tablet, Watch, type LucideIcon }
 /**
  * The six hero categories, in display order.
  * `accent` / `accent2` drive the card outline, floor ring and glow while that category is active.
- * Replace headline / tagline copy and add `image` (product cut-out) once the real content is known.
+ * `image` is the photo shown on the hero ring card and the category tile.
  */
 export interface Category {
   slug: string
   name: string
   icon: LucideIcon
-  /** Optional product image shown on the ring card instead of the icon. */
+  /** Photo shown on the ring card and category tile (falls back to the icon). */
   image?: string
   accent: string
   accent2: string
@@ -21,6 +21,7 @@ export interface Category {
 export const categories: Category[] = [
   {
     slug: 'smartphones',
+    image: '/images/hero/smartphones.jpg',
     name: 'Smartphones',
     icon: Smartphone,
     accent: '#a855f7',
@@ -31,6 +32,7 @@ export const categories: Category[] = [
   },
   {
     slug: 'laptops',
+    image: '/images/hero/laptops.jpg',
     name: 'Laptops',
     icon: Laptop,
     accent: '#4c6ef5',
@@ -41,6 +43,7 @@ export const categories: Category[] = [
   },
   {
     slug: 'headphones',
+    image: '/images/hero/headphones.jpg',
     name: 'Headphones',
     icon: Headphones,
     accent: '#f0a92b',
@@ -51,6 +54,7 @@ export const categories: Category[] = [
   },
   {
     slug: 'smartwatches',
+    image: '/images/hero/smartwatches.jpg',
     name: 'Smartwatches',
     icon: Watch,
     accent: '#2dd4bf',
@@ -61,6 +65,7 @@ export const categories: Category[] = [
   },
   {
     slug: 'tablets',
+    image: '/images/hero/tablets.jpg',
     name: 'Tablets',
     icon: Tablet,
     accent: '#f472b6',
@@ -71,6 +76,7 @@ export const categories: Category[] = [
   },
   {
     slug: 'accessories',
+    image: '/images/hero/accessories.jpg',
     name: 'Accessories',
     icon: Cable,
     accent: '#38bdf8',
@@ -82,3 +88,5 @@ export const categories: Category[] = [
 ]
 
 export const pad2 = (n: number) => String(n).padStart(2, '0')
+
+export const categoryBySlug = (slug?: string) => categories.find((c) => c.slug === slug)

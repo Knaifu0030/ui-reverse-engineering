@@ -13,16 +13,24 @@ Import alias `@/` → `src/`.
 ## Where things live
 - `src/index.css` — **design tokens** (`@theme`). Change colours/fonts/radii/shadows here first.
   Font `<link>` is in `index.html`.
-- `src/data/nav.ts` — site name, public nav, sidebar nav. `src/data/mock.ts` — mock content.
-- `src/components/ui/` — primitives (Button, Input, Card, Badge, Modal, Dropdown, Tabs, Table, Toggle, Toast, Avatar, EmptyState, Spinner). Reuse/restyle before creating new ones.
-- `src/components/layout/` — PublicLayout (navbar+footer), AppLayout (sidebar+topbar+mobile drawer), ProtectedRoute, PageHeader.
-- `src/data/categories.ts` — the six Nexora categories (name, icon/image, accent colours, hero copy).
-- `src/components/hero/` — home hero: `Hero` (state: step/cycle/paused), `RingCarousel` (3D draggable card ring, rAF-driven), `CategoryRail` (numbered list, 6s CSS progress line drives autoplay via `animationend`), `hero.css`. Don't name a class `ring` — it collides with Tailwind's `ring` utility (use `orbit-*`).
-- `src/components/layout/Navbar.tsx`, `AnnouncementBar.tsx` — storefront header.
-- `src/pages/` — one file per screen. `Placeholder` keeps unbuilt nav links working.
-- `src/lib/auth.tsx` — mock auth (localStorage). `useLocalState` — persisted state for mock CRUD.
-- `scripts/screenshot.mjs` — screenshots recreated screens at 1440/768/390 plus one hero shot per category. Add each newly recreated screen to its ROUTES.
+- `src/data/` — `categories.ts` (six categories: accent colours, hero copy, photo), `products.ts` (35 fictional
+  products as compact rows), `pcParts.ts` (builder steps/presets), `nav.ts` (site name, announcement, links).
+- `src/lib/` — `store.tsx` (bag + wishlist context, localStorage), `auth.tsx` (demo auth), `format.ts`
+  (currency: change once here), `useLocalState`, `useCountdown`.
+- `src/components/hero/` — home hero: `Hero` (state: step/cycle/paused), `RingCarousel` (3D draggable card ring, rAF-driven, scales to its container), `CategoryRail` (6s CSS progress line drives autoplay via `animationend`), `hero.css`. Don't name a class `ring` — it collides with Tailwind's `ring` utility (use `orbit-*`).
+- `src/components/home/` — sections below the hero. `src/components/shop/` — ProductCard, ProductGrid, Price, Rating, QuantityStepper, OrderSummary, `useProductActions`.
+- `src/components/layout/` — AnnouncementBar, Navbar, Footer, PublicLayout, PageIntro (breadcrumb + title), ScrollToTop.
+- `src/components/ui/` — primitives (Button, Input, Dropdown, Tabs, Toast, Avatar, EmptyState, Spinner, SectionHeading).
+- `src/pages/` — one file per screen (Home, Shop, Product, Cart, Checkout, Wishlist, PcBuilder, Login, NotFound).
+- `public/images/hero` (ring-card photos, named by category slug) and `public/images/products` — Unsplash photos.
+  Only `images.unsplash.com` is reachable from the cloud session; `unsplash.com` search is not.
+- `scripts/screenshot.mjs` — screenshots every screen at 1440/768/390 (JPEG) plus one hero shot per category; seeds demo bag/wishlist. Add each new screen to its ROUTES.
 - `docs/REPORT.md` (implementation report, incl. status table) and `docs/SCREENSHOTS.md` (gallery) are submission deliverables.
+
+## Gotchas
+- An effect must not return a non-function: `useEffect(() => window.scrollTo(0, 0))` crashes in current Chrome
+  (scrollTo returns a Promise). Always use braces in effect bodies.
+- Parts of the site beyond the hero are our own design; the reference has only been described for the hero.
 
 ## Workflow per description prompt
 1. Update tokens if global style info was given.
@@ -36,5 +44,5 @@ Import alias `@/` → `src/`.
 7. Commit small and often; push to the working branch.
 
 ## Rules
-- Original code only (no copying reference source). Placeholder images/logos.
-- Don't leave broken links: unbuilt routes → `Placeholder`.
+- Original code only (no copying reference source).
+- Don't leave broken links: every nav/footer link must resolve to a real route.

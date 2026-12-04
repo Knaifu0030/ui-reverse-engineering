@@ -1,8 +1,9 @@
 import { Outlet } from 'react-router-dom'
 import { AnnouncementBar } from './AnnouncementBar'
+import { Footer } from './Footer'
 import { Navbar } from './Navbar'
 
-/** Storefront shell: announcement strip + sticky navbar above every public page. */
+/** Storefront shell: announcement strip + sticky navbar above every page, footer below. */
 export function PublicLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
@@ -11,6 +12,7 @@ export function PublicLayout() {
       <main className="flex-1">
         <Outlet />
       </main>
+      <Footer />
     </div>
   )
 }

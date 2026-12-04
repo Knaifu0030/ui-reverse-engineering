@@ -6,7 +6,7 @@
 **Repository:** https://github.com/Knaifu0030/ui-reverse-engineering
 **Screenshots:** [docs/SCREENSHOTS.md](SCREENSHOTS.md) (source images in [`/screenshots`](../screenshots))
 
-![Home hero — Headphones](../screenshots/hero-03-headphones.png)
+![Home hero — Headphones](../screenshots/hero-03-headphones.jpg)
 
 ## 1. Technologies & tools
 
@@ -19,70 +19,90 @@
 | Routing | React Router 7 | Multi-screen navigation, protected routes |
 | Icons | lucide-react | Consistent icon set |
 | Fonts | Inter (UI), Inter Tight (hero copy), Instrument Serif italic (accent word, numerals) | Closest match to the reference typography, chosen by description since the font name was not visible |
+| State | React context + `localStorage` | Bag, wishlist, PC build and session survive reloads without a backend |
+| Images | Unsplash stock photos, stored locally | Free to use; no hot-linking at run time |
 | Screenshots / QA | Playwright (`npm run screenshots`) | Captures every screen at 3 breakpoints + each hero state |
 | AI assistant | Claude Code | Turning written descriptions and hand sketches into code |
 | Hosting | _Vercel / Netlify_ | Static hosting with SPA rewrites |
 
 ## 2. Development steps
 
-1. **Project setup** — Vite + React + TypeScript + Tailwind starter with design tokens, reusable UI primitives
-   (button, input, modal, dropdown, tabs, table, toast), layouts, routing and a screenshot script.
+1. **Project setup** — Vite + React + TypeScript + Tailwind starter with design tokens, reusable UI primitives,
+   routing and a screenshot script.
 2. **Observation protocol** — the reference site is only visible on a separate laptop, so each screen was
    described in writing and with hand sketches (see [DESCRIBE.md](DESCRIBE.md)), then built from that description.
 3. **Design system** — dark theme tokens (background, surfaces, text, radii, pill buttons) and the six
    category colour pairs (`src/data/categories.ts`).
-4. **Header** — announcement strip and navbar (logo, Shop dropdown, links, search, wishlist, bag, sign in),
-   collapsing to a menu on tablet/mobile.
-5. **Home hero** — category copy, 3D card ring, floor ring and glow, numbered category rail with a timed
-   progress line, drag hint and scroll cue.
-6. **Interaction logic** — autoplay, hover-hold, click-to-select, drag-to-rotate, colour switching.
-7. **Verification loop** — after each change: production build, automated screenshots at 1440 / 768 / 390 px,
-   a scripted browser test of the interactions, then comparison against the reference and fix-up prompts.
-8. **Deployment and final screenshots.**
+4. **Header** — announcement strip and navbar (logo, Shop dropdown, links, search, wishlist, bag, sign in).
+5. **Home hero** — category copy, 3D card ring with photos, floor plate and glow, numbered category rail with a
+   timed progress line, drag hint and scroll cue; then two rounds of fixes from reference feedback.
+6. **Catalogue and state** — typed product data (35 products, 6 categories), bag and wishlist stored in
+   `localStorage`, single price formatter.
+7. **Store pages** — home sections, product listing with filters, product detail, bag, checkout, wishlist,
+   PC Builder, sign in / create account, footer and 404.
+8. **Verification loop** — after each change: production build, automated screenshots at 1440 / 768 / 390 px,
+   scripted browser tests of the hero and of the full shopping flow, and a sideways-overflow check at phone width.
+9. **Deployment and final screenshots.**
 
 ## 3. Key features implemented
 
-### Header
+### Header and footer
 - Announcement strip with status dot.
-- Sticky navbar: logo, **Shop** dropdown listing the six categories, New in, PC Builder, Offers, search field,
-  wishlist, bag and Sign in button.
+- Sticky navbar: logo, **Shop** dropdown listing the six categories, New in, PC Builder, Offers, working search,
+  wishlist and bag icons with live count badges, and Sign in (or an account menu with Sign out when signed in).
 - Below 1024 px the links and search move into a toggle menu.
+- Footer with shop, explore and account links.
 
-### Home hero
-- **Per-category content** — counter (`03 / 06`), category label, two-line headline (bold sans + italic serif),
-  tagline and "Shop …" button all change with the active category, with a staggered rise-in transition.
-- **3D card ring** — cards sit on a level glowing plate in 3D space, each leaning slightly and gently floating;
-  three are visible at a time and the ring turns the shortest way to the selected card. The ring scales to
-  fit the space available (width and height).
-- **Colour switching** — card outline, floor ring, glow, label, button arrow and watermark tween to the active
+### Home
+- **Hero** — per-category counter, label, two-line headline (sans + italic serif), tagline and "Shop …" button.
+- **3D card ring** — photo cards on a level glowing plate, each leaning slightly and floating; three visible at a
+  time; the ring turns the shortest way to the selected card and scales to fit the space available.
+- **Colour switching** — card outline, plate, glow, label, button arrow and watermark tween to the active
   category's colour (purple, navy, gold, turquoise, pink, sky blue).
-- **Glossy cards** — fixed sheen, a light band that sweeps across on hover, a glare that follows the pointer,
-  and a lift on hover. Non-active cards are dimmed.
-- **Category rail** — six numbered items; the active item's line fills over 6 seconds in its colour, then the
-  hero advances. Inactive items are grey.
-- **Hover-hold** — while the mouse is over the rail nothing advances; clicking an item selects it and holds it,
-  and its line starts loading from zero once the mouse leaves.
-- **Drag the ring** — drag horizontally (mouse or touch) to rotate; it snaps to the nearest card. Side cards
-  can also be clicked.
-- **Scroll cue** — thin vertical line with a looping fill animation.
-- **Watermark** — large, very faint lowercase "nexora" lettering centred behind the rail, fading in from the
-  left and tinted with the active colour.
+- **Glossy cards** — fixed sheen, a light band that sweeps across on hover, a glare that follows the pointer, a
+  lift on hover; non-active cards are dimmed.
+- **Category rail** — the active item's line fills over 6 seconds in its colour, then the hero advances.
+  Hovering the rail holds the current item; clicking selects one and its line restarts when the mouse leaves.
+- **Drag the ring** (mouse or touch, snaps to the nearest card), clickable side cards, animated scroll cue,
+  faint lowercase "nexora" watermark.
+- **Sections below the hero** — perks strip, category tiles that glow in their own colour, new arrivals,
+  offer banner with a live countdown to midnight, best sellers, PC Builder teaser, newsletter sign-up with validation.
 
-### Sign in
-- Email/password form with inline validation messages, show/hide password, loading state and a
-  session stored in `localStorage` (demo auth).
+### Shop
+- `/shop`, `/shop/:category`, `/new-in`, `/offers` share one listing page.
+- Category pills, brand checkboxes, max-price slider, sort (featured, price up/down, top rated) and text search.
+- Every filter lives in the URL, so results survive a reload and can be shared. Empty state with "Clear filters".
+- Product cards: photo, badge (New / Sale / Bestseller), rating, price with discount, wishlist heart, quick add.
+
+### Product detail
+- Gallery with three views, brand, rating, price and % off, colour swatches, quantity stepper, Add to bag, wishlist.
+- Tabs for overview, specifications and reviews; related products.
+
+### Bag and checkout
+- Bag: line items with quantity steppers, remove, promo code (`NEXORA10`, with an error for wrong codes),
+  free-delivery rule, order summary. Persists across reloads.
+- Checkout: delivery form with per-field validation, payment method choice, order summary, and an
+  order-confirmed screen that empties the bag.
+
+### Wishlist, PC Builder, account
+- Wishlist: saved products grid with empty state.
+- PC Builder: seven steps with three options each, one-click presets, live total and progress, and
+  "Add build to bag" once every part is chosen. The build is remembered between visits.
+- Sign in / create account with inline validation, show/hide password and a demo session.
 
 ### Responsiveness
-- Desktop: copy left, ring right, rail along the bottom.
-- Tablet / mobile: copy stacks above a scaled-down ring; the rail becomes a 3 × 2 grid; navbar collapses.
-- Honors `prefers-reduced-motion` (floating animations off).
+- Every page checked at 1440, 768 and 390 px; no sideways scrolling at phone width.
+- Hero stacks copy above a scaled ring; grids drop from 4 to 3 to 2 columns; filters collapse behind a button;
+  summaries move below the content.
+- Honors `prefers-reduced-motion`.
 
 ### Code quality
-- Typed data model for categories; content and colours live in data files, not in components.
-- Small focused components (`Hero`, `RingCarousel`, `CategoryRail`) with documented props.
-- Autoplay is driven by the progress line's CSS animation (`animationend`), so the visual timer and the
-  logic can never drift apart; pausing is just `animation-play-state`.
-- Ring transforms are written directly to the DOM from one animation loop (no per-frame React re-render).
+- Typed data model; content, colours and prices live in data files, not in components.
+- Small focused components with documented props; shared pieces (`ProductCard`, `OrderSummary`, `PageIntro`,
+  `SectionHeading`) reused across pages.
+- One store context for bag and wishlist; one formatter for currency.
+- Hero autoplay is driven by the progress line's CSS animation (`animationend`), so the visual timer and the
+  logic cannot drift apart. Ring transforms are written straight to the DOM from one animation loop.
 
 ## 4. Challenges faced
 
@@ -95,6 +115,7 @@
 | A class named `ring` drew an unexpected white box | It collided with Tailwind's `ring` utility; renamed the component classes to `orbit-*` |
 | Keeping the 6-second timer, hover-hold and click behaviour in sync | Single source of truth: the CSS progress animation; React only stores step, restart key and paused flag |
 | Ring had to stay clear of the text and category list at every screen size | The ring measures its container (`ResizeObserver`) and scales to fit both width and height |
+| Client-side navigation crashed on one route | `window.scrollTo` returns a Promise in current Chrome; an effect was returning it. Found with a scripted flow test and fixed |
 | Verifying animation-heavy UI quickly | Scripted Playwright run that checks auto-advance timing, hover-hold, drag and click, plus per-state screenshots |
 
 ## 5. Screenshots
@@ -103,14 +124,19 @@ Full gallery: [docs/SCREENSHOTS.md](SCREENSHOTS.md).
 
 | Desktop | Tablet | Mobile |
 |---|---|---|
-| ![Desktop](../screenshots/home-desktop.png) | ![Tablet](../screenshots/home-tablet.png) | ![Mobile](../screenshots/home-mobile.png) |
+| ![Desktop](../screenshots/home-desktop.jpg) | ![Tablet](../screenshots/home-tablet.jpg) | ![Mobile](../screenshots/home-mobile.jpg) |
 
 ## 6. Status
 
 | Screen / part | Status |
 |---|---|
-| Header (announcement + navbar) | Done |
-| Home — hero | Done; real product images and final copy for 5 categories still to be added |
-| Sign in | Functional; styling not yet matched to the reference |
-| Home — sections below the hero | Not started |
-| Shop / New in / PC Builder / Offers / Wishlist / Bag | Placeholder pages |
+| Header, footer | Done |
+| Home — hero | Done, matched to the reference through two feedback rounds; five categories still use our own headline copy |
+| Home — sections below the hero | Done (our own design; the reference was not described) |
+| Shop, category, new in, offers | Done (our own design) |
+| Product detail | Done (our own design) |
+| Bag, checkout | Done (our own design; demo only, no payment is taken) |
+| Wishlist, PC Builder, sign in | Done (our own design) |
+
+Catalogue: brands and products are fictional. Photos are free-to-use stock images from Unsplash, stored in
+`public/images`.

@@ -216,6 +216,7 @@
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(132deg, rgb(255 255 255 / 0.3) 0%, rgb(255 255 255 / 0.07) 26%, transparent 44%);
   pointer-events: none;
 }
@@ -228,6 +229,7 @@
   width: 45%;
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.38), transparent);
   transform: translateX(-160%) skewX(-18deg);
+  z-index: 1;
   pointer-events: none;
 }
 .orbit-card:hover::after {
@@ -237,6 +239,7 @@
 .orbit-card__glare {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgb(255 255 255 / 0.3), transparent 46%);
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -249,6 +252,7 @@
   top: 18px;
   left: 22px;
   font-family: var(--font-serif);
+  z-index: 1;
   font-size: 19px;
   color: color-mix(in srgb, var(--accent) 70%, #fff);
 }
@@ -259,13 +263,28 @@
   filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--accent) 60%, transparent));
 }
 .orbit-card__img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  flex: 1;
-  min-height: 0;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 26px rgb(0 0 0 / 0.55));
+  height: 100%;
+  object-fit: cover;
+}
+/* Darkens the photo towards the label and washes it with the active colour. */
+.orbit-card__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.35) 0%, transparent 30%, transparent 52%, rgb(0 0 0 / 0.82) 100%),
+    linear-gradient(150deg, color-mix(in srgb, var(--accent) 34%, transparent), transparent 55%);
+  pointer-events: none;
+}
+.orbit-card--photo {
+  justify-content: flex-end;
+  padding-bottom: 26px;
 }
 .orbit-card__label {
+  position: relative;
+  z-index: 1;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.2em;
